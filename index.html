@@ -8,20 +8,35 @@
     <title>MemeJutsu</title>
 </head>
 
-<body>
+<body onload="onInit()">
     <nav class="nav-bar">
-        <h1>MemeGen</h1>
+        <h1>MemeJutsu</h1>
     </nav>
 
-    <section class="gallery">
-
+    <section class="meme-gallery">
+        <main>
+            <section class="meme-filter-search"></section>
+            <section class="meme-grid-container"></section>
+        </main>
     </section>
 
-    <section class="editor">
-
+    <section class="meme-editor" hidden>
+        <main>
+            <div class="canvas-container">
+                <canvas width="500" height="500"></canvas>
+            </div>
+            <aside class="meme-inspector">
+                <input oninput="onAddText(this)" class="meme-txt-input" type="text" name="meme-txt" id="meme-txt" placeholder="Add text here">
+    
+            </aside>
+        </main>
     </section>
     
+    <script src="services/meme.service.js"></script>
+    <script src="/controllers/meme.Controller.js"></script>
+    <script src="/controllers/gallery.Controller.js"></script>
     <script src="main.js"></script>
+
 </body>
 
 </html>
