@@ -13,6 +13,7 @@ let gMeme = {
             txt: 'Cant get fired',
             size: 40,
             color: 'red',
+            align: 'center',
             pos: { x: null, y: null },
             bounds: {width: null, height: null},
         },
@@ -20,6 +21,7 @@ let gMeme = {
             txt: 'If you dont have a job',
             size: 45,
             color: 'red',
+            align: 'center',
             pos: { x: null, y: null },
             bounds: {width: null, height: null},
         },
@@ -55,15 +57,12 @@ function addLine() {
         txt: 'Add Text Here',
         size: 45,
         color: 'red',
+        align: 'center',
         pos: { x: gElCanvas.width * 0.5, y: gElCanvas.height * 0.5 },
         bounds: {width: null, height: null},
     })
 
     gMeme.selectedLineIdx = gMeme.lines.length - 1
-}
-
-function setTextBoundsSize(width, height) {
-
 }
 
 function setDefaultLinePos() {

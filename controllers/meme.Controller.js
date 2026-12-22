@@ -22,10 +22,12 @@ function renderMeme() {
             line = meme.lines[meme.selectedLineIdx]
         }
 
-        const recWidth = line.bounds.width * 1.1
-        const recHeight = line.bounds.height * 1.4
-        const recPosX = line.pos.x - (line.bounds.width * 0.55)
-        const recPosy = line.pos.y - (line.bounds.height * 0.7)
+        // const recWidth = line.bounds.width * 1.1
+        // const recHeight = line.bounds.height * 1.4
+        const recWidth = line.bounds.width + 20
+        const recHeight = line.bounds.height + 20
+        const recPosX = line.pos.x - line.bounds.posX - 10
+        const recPosy = line.pos.y - line.bounds.posY - 10
 
         drawRect(recPosX, recPosy, recWidth, recHeight)
 
@@ -37,7 +39,7 @@ function drawText(txt, color, size, x, y, txtLine) {
     gCtx.strokeStyle = 'black'
     gCtx.fillStyle = color
     gCtx.font = `${size}px impact`
-    gCtx.textAlign = 'center'
+    gCtx.textAlign = txtLine.align
     gCtx.textBaseline = 'middle'
 
     gCtx.fillText(txt, x, y)
@@ -46,8 +48,26 @@ function drawText(txt, color, size, x, y, txtLine) {
 
     const width = metrics.actualBoundingBoxLeft + metrics.actualBoundingBoxRight
     const height = metrics.actualBoundingBoxAscent + metrics.actualBoundingBoxDescent
+    const posX = metrics.actualBoundingBoxLeft
+    const posY = metrics.actualBoundingBoxAscent
 
-    txtLine.bounds = { width, height }
+    txtLine.bounds = { width, height, posX, posY }
+
+}
+
+function onChangeAlignment(elBtn) {
+    const meme = getMeme()
+    let line = meme.lines[meme.selectedLineIdx]
+
+    if (elBtn.classList.contains('align-left')) {
+        line.align = 'left'
+
+    } else if (elBtn.classList.contains('align-center')) {
+        line.align = 'center'
+
+    } else  line.align = 'right'
+
+    renderMeme()
 }
 
 function onAddText(elInput) {

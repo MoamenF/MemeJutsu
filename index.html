@@ -23,7 +23,8 @@
     <section class="meme-editor" hidden>
         <main>
             <div class="canvas-container">
-                <canvas width="500" height="500" onmousedown="onDown(event)" onmousemove="onMove(event)" onmouseup="onUp()"></canvas>
+                <canvas width="500" height="500" onmousedown="onDown(event)" onmousemove="onMove(event)"
+                    onmouseup="onUp()"></canvas>
             </div>
             <aside class="meme-inspector">
                 <input oninput="onAddText(this)" class="meme-txt-input" type="text" name="meme-txt" id="meme-txt"
@@ -38,6 +39,20 @@
                 <section class="font-actions">
                     <button class="increase-font" onclick="onChangeFontSize(this)">+</button>
                     <button class="decrease-font" onclick="onChangeFontSize(this)">-</button>
+                    <button class="align-left" onclick="onChangeAlignment(this)">left</button>
+                    <button class="align-center" onclick="onChangeAlignment(this)">center</button>
+                    <button class="align-right" onclick="onChangeAlignment(this)">right</button>
+                    <select class="select-font" name="meme-select-font" id=""
+                        onchange="onFilterBook({rating: this.value})">
+                        <option value="impact">Impact</option>
+                        <option>0</option>
+                        <option>1</option>
+                        <option>2</option>
+                        <option>3</option>
+                        <option>4</option>
+                        <option>5</option>
+                    </select>
+                    <button class="under-line" onclick="onAddUnderLine(this)">UnerLine</button>
                     <input oninput="onSetColor(this.value)" type="color" name="font-color" id="font-color">
                 </section>
 
