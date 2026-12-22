@@ -23,11 +23,17 @@
     <section class="meme-editor" hidden>
         <main>
             <div class="canvas-container">
-                <canvas width="500" height="500"></canvas>
+                <canvas width="500" height="500" onmousedown="onDown(event)" onmousemove="onMove(event)" onmouseup="onUp()"></canvas>
             </div>
             <aside class="meme-inspector">
                 <input oninput="onAddText(this)" class="meme-txt-input" type="text" name="meme-txt" id="meme-txt"
                     placeholder="Add text here">
+
+                <section class="line-actions">
+                    <button class="switch-line" onclick="onSwitchLine()">Switch Line</button>
+                    <button class="add-line" onclick="onAddLine()">Add Line</button>
+                    <button class="delete-line" onclick="onDeleteLine()">Delete Line</button>
+                </section>
 
                 <section class="font-actions">
                     <button class="increase-font" onclick="onChangeFontSize(this)">+</button>
@@ -43,10 +49,10 @@
         </main>
     </section>
 
+    <script src="main.js"></script>
     <script src="services/meme.service.js"></script>
     <script src="controllers/meme.Controller.js"></script>
     <script src="controllers/gallery.Controller.js"></script>
-    <script src="main.js"></script>
 
 </body>
 

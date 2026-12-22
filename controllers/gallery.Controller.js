@@ -1,5 +1,7 @@
 'use strict';
 
+let gSelectedImg
+
 function renderGallery() {
     let strHTMLs = gImgs.map(img => `
         <article class="meme-img">
@@ -10,8 +12,22 @@ function renderGallery() {
 }
 
 function onImgSelect(elImg) {
+    const meme = getMeme()
     const imgId = +elImg.dataset.id
     setImg(imgId)
-    toggleEditorAndGallery()
-    renderMeme()
+
+    const img = getImgById(meme.selectedImgId)
+
+    const elSelectedImg = new Image()
+    elSelectedImg.src = img.url
+
+    gSelectedImg = elSelectedImg
+
+    elSelectedImg.onload = () => {
+        gElCanvas.height = (elSelectedImg.naturalHeight / elSelectedImg.naturalWidth) * gElCanvas.width
+
+        toggleEditorAndGallery()
+        setDefaultLinePos()
+        renderMeme()
+    }
 }

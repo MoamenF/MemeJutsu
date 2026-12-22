@@ -1,36 +1,53 @@
 'use strict';
 
-let fileSuffixCounter = 0
+let gfileSuffixCounter = 0
+let gIsLineSelected = false
 
 function renderMeme() {
     const meme = getMeme()
-    const img = getImgById(meme.selectedImgId)
+    const linesCount = meme.lines.length
+    const lines = meme.lines
+    let line = meme.lines[meme.selectedLineIdx]
+    const img = gSelectedImg
 
-    const elImg = new Image()
-    elImg.src = img.url
+    gCtx.drawImage(img, 0, 0, gElCanvas.width, gElCanvas.height)
 
-    elImg.onload = () => {
-        gElCanvas.height = (elImg.naturalHeight / elImg.naturalWidth) * gElCanvas.width
-        gCtx.drawImage(elImg, 0, 0, gElCanvas.width, gElCanvas.height)
 
-        const txt = meme.lines[meme.selectedLineIdx].txt
-        drawText(txt, gElCanvas.width / 2, gElCanvas.height / 7)
+    lines.forEach(line => drawText(line.txt, line.color, line.size, line.pos.x, line.pos.y, line))
+
+    if (gIsLineSelected) {
+
+        if (meme.selectedLineIdx > linesCount - 1) {
+            meme.selectedLineIdx = 0
+            line = meme.lines[meme.selectedLineIdx]
+        }
+
+        const recWidth = line.bounds.width * 1.1
+        const recHeight = line.bounds.height * 1.4
+        const recPosX = line.pos.x - (line.bounds.width * 0.55)
+        const recPosy = line.pos.y - (line.bounds.height * 0.7)
+
+        drawRect(recPosX, recPosy, recWidth, recHeight)
+
     }
 }
 
-function drawText(txt, x, y) {
-    const meme = getMeme()
-    const fontColor = meme.lines[meme.selectedLineIdx].color
-    const fontSize = meme.lines[meme.selectedLineIdx].size
+function drawText(txt, color, size, x, y, txtLine) {
     gCtx.lineWidth = 1.5
     gCtx.strokeStyle = 'black'
-    gCtx.fillStyle = fontColor
-    gCtx.font = `${fontSize}px impact`
+    gCtx.fillStyle = color
+    gCtx.font = `${size}px impact`
     gCtx.textAlign = 'center'
-    // gCtx.textBaseline = 'middle'
+    gCtx.textBaseline = 'middle'
 
     gCtx.fillText(txt, x, y)
     gCtx.strokeText(txt, x, y)
+    const metrics = gCtx.measureText(txt)
+
+    const width = metrics.actualBoundingBoxLeft + metrics.actualBoundingBoxRight
+    const height = metrics.actualBoundingBoxAscent + metrics.actualBoundingBoxDescent
+
+    txtLine.bounds = { width, height }
 }
 
 function onAddText(elInput) {
@@ -40,8 +57,7 @@ function onAddText(elInput) {
 }
 
 function onSetColor(elColor) {
-    const meme = getMeme()
-    meme.lines[meme.selectedLineIdx].color = elColor
+    setColor(elColor)
     renderMeme()
 }
 
@@ -60,9 +76,53 @@ function onChangeFontSize(elBtn) {
     renderMeme()
 }
 
+function onAddLine() {
+    addLine()
+    renderMeme()
+}
+
+function onSwitchLine() {
+    const meme = getMeme()
+    meme.selectedLineIdx++
+    gIsLineSelected = true
+    renderMeme()
+}
+
+function drawRect(x, y, w, h) {
+    gCtx.strokeStyle = 'black'
+    gCtx.strokeRect(x, y, w, h)
+}
+
+function onDown(ev) {
+    const pos = getEvPos(ev)
+    console.log('pos:', pos)
+}
+
 function onDownloadMeme(elLink) {
     const dataUrl = gElCanvas.toDataURL()
     elLink.href = dataUrl
-    fileSuffixCounter += 1
-    elLink.download = `Meme-0${fileSuffixCounter}`
+    gfileSuffixCounter += 1
+    elLink.download = `Meme-0${gfileSuffixCounter}`
+}
+
+function getEvPos(ev) {
+    const TOUCH_EVS = ['touchstart', 'touchmove', 'touchend']
+
+    let pos = {
+        x: ev.offsetX,
+        y: ev.offsetY,
+    }
+
+    if (TOUCH_EVS.includes(ev.type)) {
+        // Prevent triggering the mouse ev
+        ev.preventDefault()
+        // Gets the first touch point
+        ev = ev.changedTouches[0]
+        // Calc the right pos according to the touch screen
+        pos = {
+            x: ev.pageX - ev.target.offsetLeft - ev.target.clientLeft,
+            y: ev.pageY - ev.target.offsetTop - ev.target.clientTop,
+        }
+    }
+    return pos
 }
