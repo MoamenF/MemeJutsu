@@ -10,10 +10,15 @@ let gMeme = {
     selectedLineIdx: 0,
     lines: [
         {
-            txt: 'I sometimes eat Falafel',
-            size: 20,
+            txt: 'Cant get fired',
+            size: 40,
             color: 'red'
-        }
+        },
+        {
+            txt: 'If you dont have a job',
+            size: 40,
+            color: 'red'
+        },
     ]
 }
 

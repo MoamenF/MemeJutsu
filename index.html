@@ -26,12 +26,23 @@
                 <canvas width="500" height="500"></canvas>
             </div>
             <aside class="meme-inspector">
-                <input oninput="onAddText(this)" class="meme-txt-input" type="text" name="meme-txt" id="meme-txt" placeholder="Add text here">
-    
+                <input oninput="onAddText(this)" class="meme-txt-input" type="text" name="meme-txt" id="meme-txt"
+                    placeholder="Add text here">
+
+                <section class="font-actions">
+                    <button class="increase-font" onclick="onChangeFontSize(this)">+</button>
+                    <button class="decrease-font" onclick="onChangeFontSize(this)">-</button>
+                    <input oninput="onSetColor(this.value)" type="color" name="font-color" id="font-color">
+                </section>
+
+                <section class="meme-actions">
+                    <a href="#" download="Meme-01" onclick="onDownloadMeme(this)">Download</a>
+                </section>
+
             </aside>
         </main>
     </section>
-    
+
     <script src="services/meme.service.js"></script>
     <script src="controllers/meme.Controller.js"></script>
     <script src="controllers/gallery.Controller.js"></script>
