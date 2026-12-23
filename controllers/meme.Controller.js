@@ -2,7 +2,7 @@
 
 let gfileSuffixCounter = 0
 let gIsLineSelected = false
-let gStartPos 
+let gStartPos
 let gClickedLineIdx
 
 function renderMeme() {
@@ -173,7 +173,7 @@ function onDown(ev) {
     document.querySelector('.meme-txt-color').value = clickedLine.color
 
     setLineDrag(true, clickedLineIdx)
-    
+
     gClickedLineIdx = clickedLineIdx
     gStartPos = pos
     document.body.style.cursor = 'move'
@@ -182,7 +182,7 @@ function onDown(ev) {
 
 function onMove(ev) {
     const meme = getMeme()
-    const {isDrag} = meme.lines[gClickedLineIdx]
+    const { isDrag } = meme.lines[gClickedLineIdx]
     if (!isDrag) return
 
     const pos = getEvPos(ev)
@@ -207,6 +207,30 @@ function onDownloadMeme(elLink) {
     elLink.href = dataUrl
     gfileSuffixCounter += 1
     elLink.download = `Meme-0${gfileSuffixCounter}`
+}
+
+document.addEventListener('keydown', onKeyDown)
+
+function onKeyDown(ev) {
+    console.log('hi')
+    switch (ev.key) {
+        case 'ArrowUp':
+            moveLine(0, -3)
+            break;
+
+        case 'ArrowDown':
+            moveLine(0, 3)
+            break;
+
+        case 'ArrowLeft':
+            moveLine(-3, 0)
+            break;
+        
+        case 'ArrowRight':
+            moveLine(3, 0)
+            break;
+    }
+    renderMeme()
 }
 
 function getEvPos(ev) {
