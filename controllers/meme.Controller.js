@@ -2,6 +2,8 @@
 
 let gfileSuffixCounter = 0
 let gIsLineSelected = false
+let gStartPos 
+let gClickedLineIdx
 
 function renderMeme() {
     const meme = getMeme()
@@ -13,7 +15,20 @@ function renderMeme() {
     gCtx.drawImage(img, 0, 0, gElCanvas.width, gElCanvas.height)
 
 
-    lines.forEach(line => drawText(line.txt, line.color, line.size, line.pos.x, line.pos.y, line))
+    lines.forEach(line => {
+        drawText(line.txt, line.color, line.size, line.pos.x, line.pos.y, line)
+        // console.log('line.pos:', line.pos)
+        // console.log('line.bounds.width:', line.bounds.width)
+        // console.log('line.bounds.height:', line.bounds.height)
+        if (line.isUnderLine) {
+            const lineStartX = line.pos.x - line.bounds.posX - 10
+            const lineStartY = line.pos.y + line.bounds.posY + 5
+            const lineEndX = lineStartX + line.bounds.width + 20
+            const lineEndY = lineStartY
+
+            drawLine(lineStartX, lineStartY, lineEndX, lineEndY)
+        }
+    })
 
     if (gIsLineSelected) {
 
@@ -27,9 +42,11 @@ function renderMeme() {
         const recWidth = line.bounds.width + 20
         const recHeight = line.bounds.height + 20
         const recPosX = line.pos.x - line.bounds.posX - 10
-        const recPosy = line.pos.y - line.bounds.posY - 10
+        const recPosY = line.pos.y - line.bounds.posY - 10
+        // console.log('recPosX:', recPosX)
+        // console.log('recPosY:', recPosY)
 
-        drawRect(recPosX, recPosy, recWidth, recHeight)
+        drawRect(recPosX, recPosY, recWidth, recHeight)
 
     }
 }
@@ -38,7 +55,7 @@ function drawText(txt, color, size, x, y, txtLine) {
     gCtx.lineWidth = 1.5
     gCtx.strokeStyle = 'black'
     gCtx.fillStyle = color
-    gCtx.font = `${size}px impact`
+    gCtx.font = `${size}px ${txtLine.font}`
     gCtx.textAlign = txtLine.align
     gCtx.textBaseline = 'middle'
 
@@ -55,6 +72,15 @@ function drawText(txt, color, size, x, y, txtLine) {
 
 }
 
+function drawLine(x, y, xEnd, yEnd) {
+    gCtx.beginPath()
+    gCtx.moveTo(x, y)
+    gCtx.lineTo(xEnd, yEnd)
+    gCtx.lineWidth = 3
+    gCtx.strokeStyle = 'black'
+    gCtx.stroke()
+}
+
 function onChangeAlignment(elBtn) {
     const meme = getMeme()
     let line = meme.lines[meme.selectedLineIdx]
@@ -65,7 +91,7 @@ function onChangeAlignment(elBtn) {
     } else if (elBtn.classList.contains('align-center')) {
         line.align = 'center'
 
-    } else  line.align = 'right'
+    } else line.align = 'right'
 
     renderMeme()
 }
@@ -98,13 +124,34 @@ function onChangeFontSize(elBtn) {
 
 function onAddLine() {
     addLine()
+    gIsLineSelected = true
+    renderMeme()
+}
+
+function onDeleteLine() {
+    deleteLine()
     renderMeme()
 }
 
 function onSwitchLine() {
+    document.querySelector('.meme-txt-input').value = ''
     const meme = getMeme()
     meme.selectedLineIdx++
     gIsLineSelected = true
+    renderMeme()
+}
+
+function onAddUnderLine() {
+    // gIsUnderLine = !gIsUnderLine
+    const meme = getMeme()
+    let line = meme.lines[meme.selectedLineIdx]
+    line.isUnderLine = !line.isUnderLine
+    renderMeme()
+}
+
+function onMemeFont(elFont) {
+    console.log('elFont:', elFont)
+    setFont(elFont)
     renderMeme()
 }
 
@@ -114,8 +161,45 @@ function drawRect(x, y, w, h) {
 }
 
 function onDown(ev) {
+    const meme = getMeme()
+    const lines = meme.lines
     const pos = getEvPos(ev)
-    console.log('pos:', pos)
+
+    const clickedLineIdx = isLineClicked(pos)
+    if (clickedLineIdx === -1) return
+    const clickedLine = lines[clickedLineIdx]
+    meme.selectedLineIdx = clickedLineIdx
+    document.querySelector('.meme-txt-input').value = clickedLine.txt
+    document.querySelector('.meme-txt-color').value = clickedLine.color
+
+    setLineDrag(true, clickedLineIdx)
+    
+    gClickedLineIdx = clickedLineIdx
+    gStartPos = pos
+    document.body.style.cursor = 'move'
+    renderMeme()
+}
+
+function onMove(ev) {
+    const meme = getMeme()
+    const {isDrag} = meme.lines[gClickedLineIdx]
+    if (!isDrag) return
+
+    const pos = getEvPos(ev)
+
+    const dX = pos.x - gStartPos.x
+    const dY = pos.y - gStartPos.y
+
+    moveLine(dX, dY)
+
+    gStartPos = pos
+    renderMeme()
+}
+
+function onUp(ev) {
+    document.body.style.cursor = 'default'
+    setLineDrag(false, gClickedLineIdx)
+
 }
 
 function onDownloadMeme(elLink) {

@@ -28,6 +28,7 @@ function onImgSelect(elImg) {
 
         toggleEditorAndGallery()
         setDefaultLinePos()
+        gIsLineSelected = true
         renderMeme()
     }
 }
