@@ -2,6 +2,9 @@
 
 let gImgs = [
     { id: 1, url: 'imgs/1.jpg', keywords: ['funny', 'politics'] },
+    { id: 1, url: 'imgs/1.jpg', keywords: ['funny', 'politics'] },
+    { id: 2, url: 'imgs/2.jpg', keywords: ['cute', 'dog'] },
+    { id: 2, url: 'imgs/2.jpg', keywords: ['cute', 'dog'] },
     { id: 2, url: 'imgs/2.jpg', keywords: ['cute', 'dog'] },
 ]
 

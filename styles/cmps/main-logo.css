@@ -1,0 +1,11 @@
+* {
+    box-sizing: border-box;
+}
+
+.main-logo {
+    font-family: lato, sans-serif;   
+    font-weight: 700;
+    color: var( --color-neutral-3);
+    padding-block:15px;
+    cursor: pointer;
+}

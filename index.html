@@ -4,19 +4,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="styles/styles.css">
     <title>MemeJutsu</title>
 </head>
 
-<body onload="onInit()">
-    <nav class="nav-bar">
-        <h1>MemeJutsu</h1>
-    </nav>
+<body onload="onInit()" class="root main-layout">
+
+    <header class="main-header full main-layout">
+        <div class="header-content flex space-between align-center">
+            <div class="main-logo">MemeJutsu</div>
+            <nav class="main-nav">
+                <ul class="flex clean-list">
+                    <li><a class="active" href="#">Gallery</a></li>
+                    <li><a href="#">Saved</a></li>
+                    <li><a href="#">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
 
     <section class="meme-gallery">
-        <main>
-            <section class="meme-filter-search"></section>
-            <section class="meme-grid-container"></section>
+        <main class="gallery-container">
+            <section class="meme-filter-search">
+                <input type="text" name="" id="">
+            </section>
+
+            <section class="meme-grid-container gallery-layout"></section>
         </main>
     </section>
 

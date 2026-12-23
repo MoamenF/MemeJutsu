@@ -1,0 +1,25 @@
+* {
+    box-sizing: border-box;
+}
+
+.main-nav ul {
+    gap: 50px;
+    align-items: center;
+}
+
+.main-nav a {
+    color: var(--color-neutral-3);
+    text-decoration: none;
+}
+
+.main-nav a.active {
+    color: var(--color-neutral-base);
+    box-shadow: inset 0px -3px 0px var(--color-neutral-base);
+    cursor: default;
+}
+
+.main-nav a:hover {
+    color: var(--color-neutral-base);
+    box-shadow: inset 0px -3px 0px var(--color-neutral-base);
+    transition: box-shadow .4s;
+}

@@ -1,0 +1,9 @@
+* {
+    box-sizing: border-box;
+}
+
+.main-header {
+    border-radius: 50px;
+    background: linear-gradient(to right, var(--color-primary-base), var(--color-secondary-base));
+}
+

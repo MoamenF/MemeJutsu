@@ -1,0 +1,9 @@
+* {
+    box-sizing: border-box;
+}
+
+.gallery-container {
+    display: grid;
+    gap: 40px;
+    margin-block: 20px;
+}
