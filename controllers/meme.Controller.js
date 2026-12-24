@@ -254,3 +254,9 @@ function getEvPos(ev) {
     }
     return pos
 }
+
+const emojies = ['😍', '😂', '😁', '😆']
+const elStickers = document.querySelector('.stickers')
+
+const strHTMLs = emojies.map(emoji => `<button class="emoji" onclick="onSetEmojiLine(this)">${emoji}</button>`)
+elStickers.innerHTML = strHTMLs.join('')

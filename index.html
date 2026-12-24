@@ -44,33 +44,36 @@
                     placeholder="Add text here">
 
                 <section class="line-actions">
-                    <button class="switch-line" onclick="onSwitchLine()">Switch Line</button>
-                    <button class="add-line" onclick="onAddLine()">Add Line</button>
-                    <button class="delete-line" onclick="onDeleteLine()">Delete Line</button>
+                    <button class="switch-line button" onclick="onSwitchLine()"></button>
+                    <button class="add-line button" onclick="onAddLine()"></button>
+                    <button class="delete-line button" onclick="onDeleteLine()"></button>
                 </section>
 
                 <section class="font-actions">
-                    <button class="increase-font" onclick="onChangeFontSize(this)">+</button>
-                    <button class="decrease-font" onclick="onChangeFontSize(this)">-</button>
-                    <button class="align-left" onclick="onChangeAlignment(this)">left</button>
-                    <button class="align-center" onclick="onChangeAlignment(this)">center</button>
-                    <button class="align-right" onclick="onChangeAlignment(this)">right</button>
+                    <button class="increase-font button" onclick="onChangeFontSize(this)"></button>
+                    <button class="decrease-font button" onclick="onChangeFontSize(this)"></button>
+                    <button class="align-left button" onclick="onChangeAlignment(this)"></button>
+                    <button class="align-center button" onclick="onChangeAlignment(this)"></button>
+                    <button class="align-right button" onclick="onChangeAlignment(this)"></button>
                     <select class="select-font" name="meme-select-font" id=""
                         onchange="onMemeFont(this.value)">
                         <option value="impact">Impact</option>
                         <option value="arial">Arial</option>
-                        <option>1</option>
-                        <option>2</option>
-                        <option>3</option>
-                        <option>4</option>
-                        <option>5</option>
                     </select>
-                    <button class="under-line" onclick="onAddUnderLine(this)">UnerLine</button>
-                    <input oninput="onSetColor(this.value)" class="meme-txt-color" type="color" name="font-color" id="font-color">
+                    <button class="under-line button" onclick="onAddUnderLine(this)"></button>
+                    <label class="color-label button">
+                        <input oninput="onSetColor(this.value)" class="meme-txt-color" type="color" name="font-color" id="font-color">
+                    </label>
+                </section>
+
+                <section class="stickers">
+
                 </section>
 
                 <section class="meme-actions">
-                    <a href="#" download="Meme-01" onclick="onDownloadMeme(this)">Download</a>
+                    <a href="#" class="meme-actions-btn btn-save" onclick="onSaveMeme(this)">Save</a>
+                    <a href="#" class="meme-actions-btn  btn-share" onclick="onShareMeme(this)">Share</a>
+                    <a href="#" class="meme-actions-btn btn-download" download="Meme-01" onclick="onDownloadMeme(this)">Download</a>
                 </section>
 
             </aside>

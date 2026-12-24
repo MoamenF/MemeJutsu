@@ -1,0 +1,185 @@
+.line-actions {
+    display: flex;
+    gap: 20px;
+}
+
+.button {
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    border: none;
+    box-shadow:
+        inset 0px -3px 0px var(--color-hover),
+        inset 0px 3px 0px var(--color-hover-1);
+
+}
+
+.button:active {
+    filter: brightness(0.8);
+}
+
+.button::before {
+    font-family: fa;
+    font-size: 24px;
+    color: rgb(0, 0, 0);
+}
+
+.button.switch-line::before {
+    content: "\f338";
+    color: rgb(255, 255, 255);
+}
+
+.switch-line {
+    background-color: var(--color-primary-1);
+}
+
+.button.add-line::before {
+    content: "\2b";
+    color: rgb(255, 255, 255);
+}
+
+.add-line {
+    background-color: var(--color-secondary-1);
+}
+
+.button.delete-line::before {
+    content: "\f2ed";
+    color: rgb(255, 255, 255);
+}
+
+.delete-line {
+    background-color: var(--color-tertiary-2);
+}
+
+.font-actions {
+    display: grid;
+    grid-template-columns: repeat(5, max-content);
+    place-content: center;
+    row-gap: 20px;
+    column-gap: 35px;
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    background-color: var(--color-primary-base);
+}
+
+.button.increase-font::before {
+    content: "\f031 ⁺";
+    color: rgb(0, 0, 0);
+}
+
+.button.decrease-font::before {
+    content: "\f031 ⁻";
+    color: rgb(0, 0, 0);
+}
+
+.button.align-left::before {
+    content: "\f036";
+    color: rgb(0, 0, 0);
+}
+
+.button.align-center::before {
+    content: "\f037";
+    color: rgb(0, 0, 0);
+}
+
+.button.align-right::before {
+    content: "\f038";
+    color: rgb(0, 0, 0);
+}
+
+.button.under-line::before {
+    content: "\f0cd";
+    color: rgb(0, 0, 0);
+}
+
+.color-label {
+    position: relative;
+    background-color: var(--color-neutral-3);
+}
+
+.button.color-label::before {
+    content: "\f53f";
+    color: rgb(0, 0, 0);
+}
+
+.color-label input {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+}
+
+.select-font {
+    text-align: center;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    grid-column: 1 / 4;
+    width: 100%;
+    height: 45px;
+    border-radius: 8px;
+    border: none;
+    box-shadow:
+        0px 3px 0px var(--color-secondary--1);
+}
+
+.meme-actions {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+
+}
+
+
+.meme-actions a {
+    font-size: 1.3rem;
+    color: var(--color-neutral-3);
+    text-decoration: none;
+}
+
+.meme-actions-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-radius: 12px;
+    border: none;
+    padding-block: 8px;
+    padding-inline: 25px;
+    box-shadow:
+    inset 0px -3px 0px var(--color-hover),
+    inset 0px 3px 0px var(--color-hover-1);
+}
+
+.meme-actions-btn::before {
+    font-family: fa;
+    font-size: 20px;
+    color: rgb(255, 255, 255);
+}
+
+.btn-save {
+    background-color: var(--color-secondary-base);
+}
+
+.meme-actions-btn.btn-save::before {
+    content: "\e0bb";
+}
+
+.btn-share {
+    background-color: var(--color-tertiary-1);
+}
+
+.meme-actions-btn.btn-share::before {
+    content: "\f1e0";
+}
+
+.btn-download {
+    background-color: var(--color-tertiary-3);
+}
+
+.meme-actions-btn.btn-download::before {
+    content: "\f019";
+}
+
+

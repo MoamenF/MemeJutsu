@@ -12,6 +12,9 @@
 @import url('/styles/cmps/main-logo.css');
 @import url('/styles/cmps/main-nav.css');
 @import url('/styles/cmps/gallery-container.css');
+@import url('/styles/cmps/editor-buttons.css');
+@import url('/styles/cmps/meme-inspector.css');
+@import url('/styles/cmps/stickers.css');
 
 /* MQ */
 

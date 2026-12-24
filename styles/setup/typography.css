@@ -4,3 +4,8 @@
     font-family: eurofurence;
     src: url(/fonts/Eurofurence/eurof55.ttf);
 }
+
+@font-face {
+    font-family: fa;
+    src: url(/fonts/fa/fa-solid-900.woff2);
+}

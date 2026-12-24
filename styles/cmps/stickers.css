@@ -1,0 +1,20 @@
+.stickers {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    place-content: center;
+    width: 100%;
+    padding: 10px;
+    border-radius: 50rem;
+    background-color: var(--color-neutral-3);
+}
+
+.stickers .emoji {
+    font-size: 52px;
+    background-color: transparent;
+    border: none;
+}
+
+.emoji:active {
+    font-size: 50px;
+}
+

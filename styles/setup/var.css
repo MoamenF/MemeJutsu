@@ -3,16 +3,21 @@
 :root {
     --color-primary-1: #70B9D2;
     --color-primary-base: #4DA39E;
+    --color-primary--1: #3D8793;
     
     --color-secondary-1: #74DC6A;
     --color-secondary-base: #5EB879;
+    --color-secondary--1: #4E7B79;
     
+    --color-hover-1: #ffffff4d;
+    --color-hover: #0000004d;
+
     --color-neutral-3: #FFFFFF;
     --color-neutral-2: #393B41;
     --color-neutral-1: #23252B;
     --color-neutral-base: #1F1F20;
 
     --color-tertiary-1: #3D7ACD;
-    --color-tertiary-2: #8548B5;
+    --color-tertiary-3: #8548B5;
     --color-tertiary-2: #C63B3E;
 } 

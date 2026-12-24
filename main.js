@@ -19,3 +19,5 @@ function toggleEditorAndGallery() {
     elEditor.hidden = !elEditor.hidden
     elGallery.hidden = !elGallery.hidden
 }
+
+
