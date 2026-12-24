@@ -4,7 +4,6 @@ let gfileSuffixCounter = 0
 let gIsLineSelected = false
 let gStartPos
 let gClickedLineIdx
-// let gIsEmoji = false
 
 function renderMeme() {
     const meme = getMeme()
