@@ -4,6 +4,7 @@ let gfileSuffixCounter = 0
 let gIsLineSelected = false
 let gStartPos
 let gClickedLineIdx
+// let gIsEmoji = false
 
 function renderMeme() {
     const meme = getMeme()
@@ -37,6 +38,8 @@ function renderMeme() {
             line = meme.lines[meme.selectedLineIdx]
         }
 
+        document.querySelector('.meme-txt-input').value = line.txt
+        document.querySelector('.color-label').style.setProperty('--color-neutral-base', line.color)
         // const recWidth = line.bounds.width * 1.1
         // const recHeight = line.bounds.height * 1.4
         const recWidth = line.bounds.width + 20
@@ -138,6 +141,8 @@ function onSwitchLine() {
     const meme = getMeme()
     meme.selectedLineIdx++
     gIsLineSelected = true
+
+
     renderMeme()
 }
 
@@ -203,6 +208,8 @@ function onUp(ev) {
 }
 
 function onDownloadMeme(elLink) {
+    gIsLineSelected = false
+    renderMeme()
     const dataUrl = gElCanvas.toDataURL()
     elLink.href = dataUrl
     gfileSuffixCounter += 1
@@ -225,11 +232,18 @@ function onKeyDown(ev) {
         case 'ArrowLeft':
             moveLine(-3, 0)
             break;
-        
+
         case 'ArrowRight':
             moveLine(3, 0)
             break;
     }
+    renderMeme()
+}
+
+function onSetEmojiLine(elBtn) {
+    const emoji = elBtn.textContent
+    document.querySelector('.meme-txt-input').value = emoji
+    setEmojiLine(emoji)
     renderMeme()
 }
 
@@ -254,6 +268,7 @@ function getEvPos(ev) {
     }
     return pos
 }
+
 
 const emojies = ['😍', '😂', '😁', '😆']
 const elStickers = document.querySelector('.stickers')

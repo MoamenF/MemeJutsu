@@ -13,7 +13,7 @@ let gMeme = {
     selectedLineIdx: 0,
     lines: [
         {
-            txt: 'Cant get fired',
+            txt: 'Add Text Here',
             size: 40,
             color: 'red',
             align: 'center',
@@ -24,7 +24,7 @@ let gMeme = {
             isDrag: false,
         },
         {
-            txt: 'If you dont have a job',
+            txt: 'Add Text Here',
             size: 45,
             color: 'red',
             align: 'center',
@@ -48,8 +48,11 @@ function getImgById(imgId) {
 }
 
 function setLineTxt(txt) {
-    console.log('gMeme.selectedLineIdx:', gMeme.selectedLineIdx)
     gMeme.lines[gMeme.selectedLineIdx].txt = txt
+}
+
+function setEmojiLine(emoji) {
+    gMeme.lines[gMeme.selectedLineIdx].txt += emoji
 }
 
 function setImg(imgId) {

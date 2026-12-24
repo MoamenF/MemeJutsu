@@ -5,7 +5,8 @@
 .main-logo {
     font-family: lato, sans-serif;   
     font-weight: 700;
+    font-size: 1.5rem;
     color: var( --color-neutral-3);
-    padding-block:15px;
+    padding-block:20px;
     cursor: pointer;
 }

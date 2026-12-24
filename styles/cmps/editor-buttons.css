@@ -67,32 +67,32 @@
 
 .button.increase-font::before {
     content: "\f031 ⁺";
-    color: rgb(0, 0, 0);
+    color: var(--color-neutral-base);
 }
 
 .button.decrease-font::before {
     content: "\f031 ⁻";
-    color: rgb(0, 0, 0);
+    color: var(--color-neutral-base);
 }
 
 .button.align-left::before {
     content: "\f036";
-    color: rgb(0, 0, 0);
+    color: var(--color-neutral-base);
 }
 
 .button.align-center::before {
     content: "\f037";
-    color: rgb(0, 0, 0);
+    color: var(--color-neutral-base);
 }
 
 .button.align-right::before {
     content: "\f038";
-    color: rgb(0, 0, 0);
+    color: var(--color-neutral-base);
 }
 
 .button.under-line::before {
     content: "\f0cd";
-    color: rgb(0, 0, 0);
+    color: var(--color-neutral-base);
 }
 
 .color-label {
@@ -102,7 +102,7 @@
 
 .button.color-label::before {
     content: "\f53f";
-    color: rgb(0, 0, 0);
+    color: var(--color-neutral-base);
 }
 
 .color-label input {
@@ -148,8 +148,8 @@
     padding-block: 8px;
     padding-inline: 25px;
     box-shadow:
-    inset 0px -3px 0px var(--color-hover),
-    inset 0px 3px 0px var(--color-hover-1);
+        inset 0px -3px 0px var(--color-hover),
+        inset 0px 3px 0px var(--color-hover-1);
 }
 
 .meme-actions-btn::before {
@@ -181,5 +181,3 @@
 .meme-actions-btn.btn-download::before {
     content: "\f019";
 }
-
-
