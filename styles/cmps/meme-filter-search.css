@@ -1,0 +1,64 @@
+.meme-filter-search {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.meme-search-input {
+    width: 100%;
+    height: 3.5rem;
+    border: 1px solid var(--color-neutral-2);
+    border-radius: 50px;
+    text-align: left;
+    font-size: 1.3rem;
+    color: var(--color-neutral-3);
+    padding-inline-start: 30px;
+    background-color: var(--color-neutral-1);
+    box-shadow:
+        inset 0px -4px 0px var(--color-hover);
+}
+
+.search {
+    position: relative;
+    width: 45%;
+}
+
+.search::after {
+    position: absolute;
+    right: 30px;
+    transform: translateY(60%);
+    content: "\f002";
+    font-family: fa;
+    font-size: 24px;
+    color: var(--color-secondary-base);
+}
+
+.meme-filter {
+    width: 45%;
+    height: 3.5rem;
+    background-color: var(--color-neutral-4);
+    border: 1px solid var(--color-neutral-2);
+    border-radius: 50px;
+}
+
+.random-meme-btn {
+    display: grid;
+    place-items: center;
+    padding-block: 12px;
+    padding-inline: 20px;
+    border-radius: 100rem;
+    border: none;
+    background: linear-gradient(to right, var(--color-primary-base), var(--color-secondary-base));
+    color: var(--color-neutral-3);
+    font-size: 1.1rem;
+    box-shadow:
+        inset 0px -3px 0px var(--color-hover),
+        inset 0px 3px 0px var(--color-hover-1);
+}
+
+.random-meme-btn:active {
+        box-shadow:
+        inset 0px 0px 0px var(--color-hover),
+        inset 0px 0px 0px var(--color-hover-1);
+}

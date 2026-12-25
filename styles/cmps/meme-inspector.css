@@ -1,5 +1,28 @@
+* {
+    box-sizing: border-box;
+}
 
 .meme-editor main {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    width: fit-content;
+    max-width: 100%;
+    margin: 50px auto;
+}
+
+.meme-inspector {
+    display: grid;
+    place-items: center;
+    width: 530px;
+    min-width: 0;
+    min-height: 550px;
+    padding: 40px;
+    background-color: var(--color-neutral-2);
+    border-radius: 25px;
+}
+
+/* .meme-editor main {
     display: flex;
     align-items: center;
     gap: 40px;
@@ -9,14 +32,13 @@
 
 .meme-inspector {
     display: grid;
-    /* grid-template-columns: 40px 1fr 40px; */
     place-items: center;
     width: 530px;
     height: 550px;
     padding: 40px;
     background-color: var(--color-neutral-2);
     border-radius: 25px;
-}
+} */
 
 .meme-inspector .meme-txt-input {
     width: 100%;

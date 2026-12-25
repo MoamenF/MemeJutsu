@@ -16,6 +16,8 @@
 @import url('/styles/cmps/meme-inspector.css');
 @import url('/styles/cmps/stickers.css');
 @import url('/styles/cmps/canvas-container.css');
+@import url('/styles/cmps/meme-grid-container.css');
+@import url('/styles/cmps/meme-filter-search.css');
 
 /* MQ */
 

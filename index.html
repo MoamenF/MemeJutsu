@@ -26,7 +26,21 @@
     <section class="meme-gallery">
         <main class="gallery-container">
             <section class="meme-filter-search">
-                <input type="text" name="" id="">
+                    <label class="search">
+                        <input oninput="onSearchMeme(this)" class="meme-search-input" type="text" name="meme-search" id="meme-search"placeholder="Search">
+                    </label>
+                <!-- <fieldset>
+                    <label class="search">
+                        <input oninput="onSearchMeme(this)" class="meme-search-input" type="text" name="meme-search" id="meme-search"placeholder="Search">
+                    </label>
+                </fieldset> -->
+
+                <div class="meme-filter">
+
+                </div>
+
+                <button class="random-meme-btn">Flexible</button>
+                
             </section>
 
             <section class="meme-grid-container gallery-layout"></section>
@@ -56,14 +70,14 @@
                     <button class="align-left button" onclick="onChangeAlignment(this)"></button>
                     <button class="align-center button" onclick="onChangeAlignment(this)"></button>
                     <button class="align-right button" onclick="onChangeAlignment(this)"></button>
-                    <select class="select-font" name="meme-select-font" id=""
-                        onchange="onMemeFont(this.value)">
+                    <select class="select-font" name="meme-select-font" id="" onchange="onMemeFont(this.value)">
                         <option value="impact">Impact</option>
                         <option value="arial">Arial</option>
                     </select>
                     <button class="under-line button" onclick="onAddUnderLine(this)"></button>
                     <label class="color-label button">
-                        <input oninput="onSetColor(this.value)" class="meme-txt-color" type="color" name="font-color" id="font-color">
+                        <input oninput="onSetColor(this.value)" class="meme-txt-color" type="color" name="font-color"
+                            id="font-color">
                     </label>
                 </section>
 
@@ -74,7 +88,8 @@
                 <section class="meme-actions">
                     <a href="#" class="meme-actions-btn btn-save" onclick="onSaveMeme(this)">Save</a>
                     <a href="#" class="meme-actions-btn  btn-share" onclick="onShareMeme(this)">Share</a>
-                    <a href="#" class="meme-actions-btn btn-download" download="Meme-01" onclick="onDownloadMeme(this)">Download</a>
+                    <a href="#" class="meme-actions-btn btn-download" download="Meme-01"
+                        onclick="onDownloadMeme(this)">Download</a>
                 </section>
 
             </aside>

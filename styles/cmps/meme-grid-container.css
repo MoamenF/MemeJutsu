@@ -1,0 +1,4 @@
+.meme-grid-container img {
+    border-radius: .6rem;
+    box-shadow: 0 4px 10px 1px var(--color-hover);
+}

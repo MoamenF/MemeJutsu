@@ -13,13 +13,18 @@
 }
 
 .main-nav a.active {
-    color: var(--color-neutral-base);
-    box-shadow: inset 0px -3px 0px var(--color-neutral-base);
+    padding-block-end: 3px;
+    color: var(--color-primary-base);
+    /* box-shadow: inset 0px -3px 0px var(--color-neutral-3); */
+    background-color: var(--color-neutral-3);
+    border-radius: 100rem;
+    padding-block: 5px;
+    padding-inline: 15px;
     cursor: default;
 }
 
 .main-nav a:hover {
-    color: var(--color-neutral-base);
-    box-shadow: inset 0px -3px 0px var(--color-neutral-base);
-    transition: box-shadow .4s;
+    color: var(--color-neutral-2);
+    /* filter: contrast(0.7); */
+    transition: filter .2s;
 }
