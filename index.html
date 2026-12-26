@@ -26,23 +26,27 @@
     <section class="meme-gallery">
         <main class="gallery-container">
             <section class="meme-filter-search">
-                <label class="search">
-                    <input oninput="onSearchMeme({txt: this.value})" class="meme-search-input" list="searchList" type="text" name="meme-search"
-                        id="meme-search" placeholder="Search">
-                    <datalist id="searchList">
-                        <option value="funny"></option>
-                        <option value="cats"></option>
-                        <option value="dogs"></option>
-                        <option value="politics"></option>
-                        <option value="anime"></option>
-                    </datalist>
+                <fieldset>
 
-                </label>
+                    <label class="search">
+                        <input oninput="onSearchMeme({txt: this.value})" class="meme-search-input" list="searchList"
+                            type="text" name="meme-search" id="meme-search" placeholder="Search">
+                        <button class="clear-input" onclick="onClearInput()"></button>
+                        <datalist id="searchList">
+                            <option value="funny"></option>
+                            <option value="cats"></option>
+                            <option value="dogs"></option>
+                            <option value="politics"></option>
+                            <option value="anime"></option>
+                        </datalist>
+
+                    </label>
+                </fieldset>
 
                 <div class="filter-container">
                     <div class="meme-filter-keywords"></div>
 
-                    <button class="random-meme-btn">Flexible</button>
+                    <button class="random-meme-btn" onclick="onRandomMeme()">Flexible</button>
                 </div>
 
             </section>
@@ -56,7 +60,8 @@
             <div class="canvas-container">
                 <div class="bg"><img src="bg/rayline.png" alt=""></div>
                 <canvas width="500" height="500" onmousedown="onDown(event)" onmousemove="onMove(event)"
-                    onmouseup="onUp()" ontouchstart="onDown(event)" ontouchmove="onMove(event)" ontouchend="onUp()"></canvas>
+                    onmouseup="onUp()" ontouchstart="onDown(event)" ontouchmove="onMove(event)"
+                    ontouchend="onUp()"></canvas>
             </div>
             <aside class="meme-inspector">
                 <input oninput="onAddText(this)" class="meme-txt-input" type="text" name="meme-txt" id="meme-txt"
@@ -100,6 +105,7 @@
         </main>
     </section>
 
+    <script src="services/util.service.js"></script>
     <script src="main.js"></script>
     <script src="services/meme.service.js"></script>
     <script src="controllers/meme.Controller.js"></script>

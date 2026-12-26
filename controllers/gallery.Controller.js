@@ -1,6 +1,7 @@
 'use strict';
 
 let gSelectedImg
+let gIsRandomMeme = false
 
 let gFilterBy = { txt: '' }
 
@@ -16,11 +17,18 @@ function renderGallery() {
 }
 
 function onImgSelect(elImg) {
-    const meme = getMeme()
-    const imgId = +elImg.dataset.id
-    setImg(imgId)
-
-    const img = getImgById(meme.selectedImgId)
+    let img
+    if (!gIsRandomMeme) {
+        const meme = getMeme()
+        const imgId = +elImg.dataset.id
+        setImg(imgId)
+        img = getImgById(meme.selectedImgId)
+        gIsLineSelected = true
+        addLine()
+    } else {
+        img = elImg
+        gIsLineSelected = false
+    }
 
     const elSelectedImg = new Image()
     elSelectedImg.src = img.url
@@ -31,9 +39,9 @@ function onImgSelect(elImg) {
         gElCanvas.height = (elSelectedImg.naturalHeight / elSelectedImg.naturalWidth) * gElCanvas.width
 
         toggleEditorAndGallery()
-        setDefaultLinePos()
-        gIsLineSelected = true
+        // setDefaultLinePos()
         document.querySelector('.gallery-link').classList.remove('active')
+
         renderMeme()
     }
 }
@@ -63,6 +71,7 @@ function onKeywordClick(keywordClicked) {
 
     keywordsCountMap[keywordClicked]++
 
+    document.querySelector('.meme-search-input').value = keywordClicked
     gFilterBy.txt = keywordClicked
     onSearchMeme(keywordClicked)
     renderKeywords()
@@ -74,5 +83,38 @@ function onShowGallery(ev) {
     document.querySelector('.meme-editor').hidden = true
     document.querySelector('.meme-gallery').hidden = false
     this.classList.add('active')
+
+}
+
+function onClearInput() {
+    document.querySelector('.meme-search-input').value = ''
+    gFilterBy.txt = ''
+    renderGallery()
+}
+
+function onRandomMeme() {
+    gIsRandomMeme = true
+
+    for (let i = 0; i < 2; i++) {
+        addLine()
+    }
+
+    const meme = getMeme()
+    const lines = meme.lines
+
+    let sentences = getSentences()
+    let imgs = getImgs()
+
+    const randomImg = getRandomItem(imgs)
+    onImgSelect(randomImg)
+
+    lines.forEach(line => {
+        const randomSentence = getRandomItem(sentences)
+        line.txt = randomSentence
+    })
+
+    setDefaultLinePos()
+    document.querySelector('.gallery-link').classList.remove('active')
+    renderMeme()
 
 }

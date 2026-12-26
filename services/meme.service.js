@@ -1,40 +1,39 @@
 'use strict';
 
+const gSentences = [
+    'Well, that escalated quickly',
+    'I regret nothing',
+    'Not my problem',
+    'Just act normal',
+    'Here we go again',
+    'I need a vacation',
+    'That was personal',
+    'Nobody saw that',
+    'Trust the process',
+    'Mission failed successfully',
+    'I have no idea',
+    'It is what it is',
+    'My brain has left the chat',
+    'Everything is fine',
+    'Plot twist',
+    'What could possibly go wrong?',
+    'I chose violence today',
+    'Absolutely not',
+    'Wait, what?',
+]
+
 let gImgs = [
-    { id: 1, url: 'imgs/1.jpg', keywords: ['funny', 'politics'] },
-    { id: 1, url: 'imgs/1.jpg', keywords: ['funny', 'politics'] },
-    { id: 2, url: 'imgs/2.jpg', keywords: ['cute', 'dogs'] },
-    { id: 2, url: 'imgs/2.jpg', keywords: ['cute', 'dogs'] },
-    { id: 2, url: 'imgs/2.jpg', keywords: ['cute', 'dogs'] },
+    { id: 1, url: 'imgs/1.jpg', keywords: ['funny', 'cats'] },
+    { id: 1, url: 'imgs/2.jpg', keywords: ['funny', 'dogs'] },
+    { id: 2, url: 'imgs/3.jpg', keywords: ['cute', 'dogs', 'baby'] },
+    { id: 2, url: 'imgs/4.jpg', keywords: ['cute', 'politics'] },
+    { id: 2, url: 'imgs/5.jpg', keywords: ['cute', 'baby'] },
 ]
 
 let gMeme = {
     selectedImgId: 1,
     selectedLineIdx: 0,
-    lines: [
-        {
-            txt: 'Add Text Here',
-            size: 40,
-            color: 'red',
-            align: 'center',
-            font: 'impact',
-            pos: { x: null, y: null },
-            bounds: { width: null, height: null },
-            isUnderLine: false,
-            isDrag: false,
-        },
-        {
-            txt: 'Add Text Here',
-            size: 45,
-            color: 'red',
-            align: 'center',
-            font: 'impact',
-            pos: { x: null, y: null },
-            bounds: { width: null, height: null },
-            isUnderLine: false,
-            isDrag: false,
-        },
-    ]
+    lines: []
 }
 
 let gKeywordSearchCountMap = { 'funny': 9, 'cats': 4, 'baby': 2, 'politics': 8, 'dogs': 5, 'cute': 10 }
@@ -55,6 +54,10 @@ function getImgs(FilterBy = {}) {
 
 function getKeywords() {
     return gKeywordSearchCountMap
+}
+
+function getSentences() {
+    return gSentences
 }
 
 function _filterImgs(txt) {
@@ -94,19 +97,24 @@ function setFont(font) {
 }
 
 function addLine() {
+    const offset = gMeme.lines.length * 20
     gMeme.lines.push({
         txt: 'Add Text Here',
         size: 45,
         color: 'red',
         align: 'center',
         font: 'impact',
-        pos: { x: gElCanvas.width * 0.5, y: gElCanvas.height * 0.5 },
+        pos: { x: gElCanvas.width * 0.5 + offset, y: gElCanvas.height * 0.5 + offset },
         bounds: { width: null, height: null },
         isUnderLine: false,
         isDrag: false,
     })
 
-    gMeme.selectedLineIdx = gMeme.lines.length - 1
+    if (gMeme.lines.length === 0) {
+        gMeme.selectedLineIdx = 0
+    } else {
+        gMeme.selectedLineIdx = gMeme.lines.length - 1
+    }
 }
 
 function deleteLine() {

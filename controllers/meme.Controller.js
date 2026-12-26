@@ -36,8 +36,8 @@ function renderMeme() {
             meme.selectedLineIdx = 0
             line = meme.lines[meme.selectedLineIdx]
         }
-
-        document.querySelector('.meme-txt-input').value = line.txt
+        const inputTxt = line.txt ? line.txt : ''
+        document.querySelector('.meme-txt-input').value = inputTxt
         document.querySelector('.color-label').style.setProperty('--color-neutral-base', line.color)
         // const recWidth = line.bounds.width * 1.1
         // const recHeight = line.bounds.height * 1.4

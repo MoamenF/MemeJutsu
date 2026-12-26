@@ -1,4 +1,4 @@
-.filter-container{
+.filter-container {
     display: flex;
     justify-content: space-between;
     gap: 20px;
@@ -12,7 +12,50 @@
     gap: 15px;
 }
 
+fieldset {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    place-self: center;
+
+    width: 100%;
+    border-radius: 50rem;
+
+    padding-inline: 30px;
+    border: 1px solid var(--color-neutral-2);
+    background-color: var(--color-neutral-1);
+    box-shadow:
+        inset 0px -4px 0px var(--color-hover);
+
+}
+
+.search {
+    display: flex;
+    align-items: center;
+    position: relative;
+    width: 100%;
+}
+
 .meme-search-input {
+    border: none;
+    width: 100%;
+    height: 3.5rem;
+    border-radius: 50px;
+    font-size: 1.3rem;
+    color: var(--color-neutral-3);
+    padding-inline-start: 35px;
+    background-color: transparent;
+}
+
+.meme-search-input:focus {
+    outline: 0;
+}
+
+.meme-search-input::placeholder {
+    opacity: .5;
+}
+
+/* .meme-search-input {
     width: 100%;
     height: 3.5rem;
     border: 1px solid var(--color-neutral-2);
@@ -24,21 +67,29 @@
     background-color: var(--color-neutral-1);
     box-shadow:
         inset 0px -4px 0px var(--color-hover);
-}
-
-.search {
-    position: relative;
-    width: 100%;
-}
+} */
 
 .search::after {
     position: absolute;
-    right: 30px;
-    transform: translateY(60%);
     content: "\f002";
     font-family: fa;
     font-size: 24px;
     color: var(--color-secondary-base);
+}
+
+.clear-input {
+    background-color: var(--color-neutral-2);
+    border: none;
+    border-radius: 50%;
+    padding-inline: 10px;
+    padding-block: 6px;
+}
+
+.clear-input::after {
+    content: "\f00d";
+    font-family: fa;
+    font-size: 22px;
+    color: var(--color-neutral-4);
 }
 
 .meme-filter-keywords {
@@ -77,7 +128,7 @@
 }
 
 .random-meme-btn:active {
-        box-shadow:
+    box-shadow:
         inset 0px 0px 0px var(--color-hover),
         inset 0px 0px 0px var(--color-hover-1);
 }
