@@ -9,6 +9,7 @@ function onInit() {
     gCtx = gElCanvas.getContext('2d')
 
     renderGallery()
+    renderKeywords()
     // renderMeme()
 }
 

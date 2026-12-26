@@ -170,7 +170,12 @@ function onDown(ev) {
     const pos = getEvPos(ev)
 
     const clickedLineIdx = isLineClicked(pos)
-    if (clickedLineIdx === -1) return
+    if (clickedLineIdx === -1) {
+        gIsLineSelected = false
+        renderMeme()
+        return
+    }
+    gIsLineSelected = true
     const clickedLine = lines[clickedLineIdx]
     meme.selectedLineIdx = clickedLineIdx
     document.querySelector('.meme-txt-input').value = clickedLine.txt
@@ -182,6 +187,7 @@ function onDown(ev) {
     gStartPos = pos
     document.body.style.cursor = 'move'
     renderMeme()
+    document.addEventListener('keydown', onKeyDown)
 }
 
 function onMove(ev) {
@@ -215,10 +221,9 @@ function onDownloadMeme(elLink) {
     elLink.download = `Meme-0${gfileSuffixCounter}`
 }
 
-document.addEventListener('keydown', onKeyDown)
+// document.addEventListener('keydown', onKeyDown)
 
 function onKeyDown(ev) {
-    console.log('hi')
     switch (ev.key) {
         case 'ArrowUp':
             moveLine(0, -3)
@@ -248,7 +253,8 @@ function onSetEmojiLine(elBtn) {
 
 function getEvPos(ev) {
     const TOUCH_EVS = ['touchstart', 'touchmove', 'touchend']
-
+    const rect = gElCanvas.getBoundingClientRect()
+    
     let pos = {
         x: ev.offsetX,
         y: ev.offsetY,
@@ -261,13 +267,12 @@ function getEvPos(ev) {
         ev = ev.changedTouches[0]
         // Calc the right pos according to the touch screen
         pos = {
-            x: ev.pageX - ev.target.offsetLeft - ev.target.clientLeft,
-            y: ev.pageY - ev.target.offsetTop - ev.target.clientTop,
+            x: ev.clientX - rect.left,
+            y: ev.clientY - rect.top,
         }
     }
     return pos
 }
-
 
 const emojies = ['😍', '😂', '😁', '😆']
 const elStickers = document.querySelector('.stickers')

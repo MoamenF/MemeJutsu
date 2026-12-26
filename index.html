@@ -15,7 +15,7 @@
             <div class="main-logo">MemeJutsu</div>
             <nav class="main-nav">
                 <ul class="flex clean-list">
-                    <li><a class="active" href="#">Gallery</a></li>
+                    <li><a class="gallery-link active" href="#">Gallery</a></li>
                     <li><a href="#">Saved</a></li>
                     <li><a href="#">About</a></li>
                 </ul>
@@ -27,13 +27,21 @@
         <main class="gallery-container">
             <section class="meme-filter-search">
                 <label class="search">
-                    <input oninput="onSearchMeme(this)" class="meme-search-input" type="text" name="meme-search"
+                    <input oninput="onSearchMeme({txt: this.value})" class="meme-search-input" list="searchList" type="text" name="meme-search"
                         id="meme-search" placeholder="Search">
+                    <datalist id="searchList">
+                        <option value="funny"></option>
+                        <option value="cats"></option>
+                        <option value="dogs"></option>
+                        <option value="politics"></option>
+                        <option value="anime"></option>
+                    </datalist>
+
                 </label>
 
                 <div class="filter-container">
-                    <div class="meme-filter"></div>
-    
+                    <div class="meme-filter-keywords"></div>
+
                     <button class="random-meme-btn">Flexible</button>
                 </div>
 
@@ -48,7 +56,7 @@
             <div class="canvas-container">
                 <div class="bg"><img src="bg/rayline.png" alt=""></div>
                 <canvas width="500" height="500" onmousedown="onDown(event)" onmousemove="onMove(event)"
-                    onmouseup="onUp()"></canvas>
+                    onmouseup="onUp()" ontouchstart="onDown(event)" ontouchmove="onMove(event)" ontouchend="onUp()"></canvas>
             </div>
             <aside class="meme-inspector">
                 <input oninput="onAddText(this)" class="meme-txt-input" type="text" name="meme-txt" id="meme-txt"

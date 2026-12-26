@@ -3,9 +3,9 @@
 let gImgs = [
     { id: 1, url: 'imgs/1.jpg', keywords: ['funny', 'politics'] },
     { id: 1, url: 'imgs/1.jpg', keywords: ['funny', 'politics'] },
-    { id: 2, url: 'imgs/2.jpg', keywords: ['cute', 'dog'] },
-    { id: 2, url: 'imgs/2.jpg', keywords: ['cute', 'dog'] },
-    { id: 2, url: 'imgs/2.jpg', keywords: ['cute', 'dog'] },
+    { id: 2, url: 'imgs/2.jpg', keywords: ['cute', 'dogs'] },
+    { id: 2, url: 'imgs/2.jpg', keywords: ['cute', 'dogs'] },
+    { id: 2, url: 'imgs/2.jpg', keywords: ['cute', 'dogs'] },
 ]
 
 let gMeme = {
@@ -37,10 +37,35 @@ let gMeme = {
     ]
 }
 
-let gKeywordSearchCountMap = { 'funny': 12, 'cat': 16, 'baby': 2, 'politics': 8, }
+let gKeywordSearchCountMap = { 'funny': 9, 'cats': 4, 'baby': 2, 'politics': 8, 'dogs': 5, 'cute': 10 }
 
 function getMeme() {
     return gMeme
+}
+
+function getImgs(FilterBy = {}) {
+    let imgs = gImgs
+
+    const txt = FilterBy.txt
+
+    imgs = _filterImgs(txt)
+
+    return imgs
+}
+
+function getKeywords() {
+    return gKeywordSearchCountMap
+}
+
+function _filterImgs(txt) {
+    let imgs = gImgs
+
+    if (txt) {
+        const regex = new RegExp(txt, 'i')
+        imgs = imgs.filter(img => regex.test(img.keywords))
+    }
+
+    return imgs
 }
 
 function getImgById(imgId) {
@@ -94,7 +119,7 @@ function isLineClicked(clickedPos) {
     return lines.findIndex(line => {
         if (clickedPos.x >= (line.pos.x - line.bounds.posX) && clickedPos.x <= (line.pos.x - line.bounds.posX + line.bounds.width)
             && clickedPos.y >= (line.pos.y - line.bounds.posY) && clickedPos.y <= (line.pos.y - line.bounds.posY + line.bounds.height)) {
-        return line
+            return line
         }
     })
 }
