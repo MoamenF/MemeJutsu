@@ -24,6 +24,7 @@ function onImgSelect(elImg) {
         setImg(imgId)
         img = getImgById(meme.selectedImgId)
         gIsLineSelected = true
+        clearAllLines()
         addLine()
     } else {
         img = elImg
@@ -83,7 +84,8 @@ function onShowGallery(ev) {
     document.querySelector('.meme-editor').hidden = true
     document.querySelector('.meme-gallery').hidden = false
     this.classList.add('active')
-
+    gIsRandomMeme = false
+    clearAllLines()
 }
 
 function onClearInput() {

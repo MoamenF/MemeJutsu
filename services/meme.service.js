@@ -24,10 +24,10 @@ const gSentences = [
 
 let gImgs = [
     { id: 1, url: 'imgs/1.jpg', keywords: ['funny', 'cats'] },
-    { id: 1, url: 'imgs/2.jpg', keywords: ['funny', 'dogs'] },
-    { id: 2, url: 'imgs/3.jpg', keywords: ['cute', 'dogs', 'baby'] },
-    { id: 2, url: 'imgs/4.jpg', keywords: ['cute', 'politics'] },
-    { id: 2, url: 'imgs/5.jpg', keywords: ['cute', 'baby'] },
+    { id: 2, url: 'imgs/2.jpg', keywords: ['funny', 'dogs'] },
+    { id: 3, url: 'imgs/3.jpg', keywords: ['cute', 'dogs', 'baby'] },
+    { id: 4, url: 'imgs/4.jpg', keywords: ['cute', 'politics'] },
+    { id: 5, url: 'imgs/5.jpg', keywords: ['cute', 'baby'] },
 ]
 
 let gMeme = {
@@ -115,6 +115,10 @@ function addLine() {
     } else {
         gMeme.selectedLineIdx = gMeme.lines.length - 1
     }
+}
+
+function clearAllLines() {
+    gMeme.lines = []
 }
 
 function deleteLine() {
