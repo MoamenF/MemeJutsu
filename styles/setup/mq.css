@@ -1,0 +1,81 @@
+/* MOBILE ONLY */
+
+
+
+/* SMALL */
+
+@media (max-width: 650px) {}
+
+
+/* MEDIUM */
+
+@media (min-width: 650px) {
+    .meme-actions {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .gallery-layout {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+}
+
+/* GALLERY MEDIUM */
+
+@media (min-width: 1000px) {
+
+    .gallery-layout {
+        grid-template-columns: repeat(3, 1fr);
+        column-gap: 15px;
+        row-gap: 15px;
+        padding: 30px;
+    }
+
+    .gallery-container {
+        gap: 40px;
+        margin-block: 20px;
+        padding: 40px;
+    }
+
+    .meme-filter-search {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .search {
+        position: relative;
+        width: 40%;
+    }
+
+    .meme-filter {
+        width: 100%;
+    }
+
+    .filter-container {
+        justify-content: space-between;
+        gap: 20px;
+        width: 60%;
+    }
+
+}
+
+
+
+/* LARGE */
+
+@media (min-width: 1400px) {
+    .meme-editor main {
+        flex-direction: row;
+
+    }
+
+    .gallery-layout {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}
+
+
+/* GALLERY */

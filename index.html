@@ -26,21 +26,17 @@
     <section class="meme-gallery">
         <main class="gallery-container">
             <section class="meme-filter-search">
-                    <label class="search">
-                        <input oninput="onSearchMeme(this)" class="meme-search-input" type="text" name="meme-search" id="meme-search"placeholder="Search">
-                    </label>
-                <!-- <fieldset>
-                    <label class="search">
-                        <input oninput="onSearchMeme(this)" class="meme-search-input" type="text" name="meme-search" id="meme-search"placeholder="Search">
-                    </label>
-                </fieldset> -->
+                <label class="search">
+                    <input oninput="onSearchMeme(this)" class="meme-search-input" type="text" name="meme-search"
+                        id="meme-search" placeholder="Search">
+                </label>
 
-                <div class="meme-filter">
-
+                <div class="filter-container">
+                    <div class="meme-filter"></div>
+    
+                    <button class="random-meme-btn">Flexible</button>
                 </div>
 
-                <button class="random-meme-btn">Flexible</button>
-                
             </section>
 
             <section class="meme-grid-container gallery-layout"></section>
