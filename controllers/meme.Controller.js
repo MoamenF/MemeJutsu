@@ -221,6 +221,37 @@ function onDownloadMeme(elLink) {
     elLink.download = `Meme-0${gfileSuffixCounter}`
 }
 
+function onSaveMeme() {
+    const dataUrl = gElCanvas.toDataURL()
+    saveMeme(dataUrl)
+    renderSavedMemes()
+}
+
+async function onShareMeme() {
+    try {
+        const dataUrl = gElCanvas.toDataURL('image/png')
+        const base64 = dataUrl.split(',')[1]
+
+        const bytes = Uint8Array.from(atob(base64), char => char.charCodeAt(0))
+
+        const file = new File([bytes], 'MemeJutsu.png', {
+            type: 'image/png'
+        })
+
+        if (navigator.share && navigator.canShare?.({ files: [file] })) {
+            await navigator.share({
+                files: [file],
+                title: 'MemeJutsu'
+            })
+        } else {
+            alert('Sharing is not supported on this browser. Please use Download.')
+        }
+    } catch (err) {
+        if (err.name !== 'AbortError') {
+            console.error('Sharing failed:', err)
+        }
+    }
+}
 // document.addEventListener('keydown', onKeyDown)
 
 function onKeyDown(ev) {
@@ -254,7 +285,7 @@ function onSetEmojiLine(elBtn) {
 function getEvPos(ev) {
     const TOUCH_EVS = ['touchstart', 'touchmove', 'touchend']
     const rect = gElCanvas.getBoundingClientRect()
-    
+
     let pos = {
         x: ev.offsetX,
         y: ev.offsetY,

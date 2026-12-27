@@ -18,6 +18,7 @@
 @import url('cmps/canvas-container.css');
 @import url('cmps/meme-grid-container.css');
 @import url('cmps/meme-filter-search.css');
+@import url('cmps/savedMemes-buttons.css');
 
 /* MQ */
 @import url('setup/mq.css');

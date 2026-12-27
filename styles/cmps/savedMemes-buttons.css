@@ -1,0 +1,30 @@
+* {
+    box-sizing: border-box;
+}
+
+.saved-meme-card {
+    position: relative;
+    width: 100%;
+}
+
+
+.remove-saved-meme {
+    position: absolute;
+    right: 5px;
+    top: 5px;
+
+    width: 30px;
+    height: 30px;
+    background-color: rgba(0, 0, 0, 0.463);
+    color: whitesmoke;
+    border: none;
+    border-radius: 50%;
+    line-height: 20px;
+    cursor: pointer;
+    z-index: 1;
+}
+
+.saved-meme {
+    border-radius: .6rem;
+    box-shadow: 0 4px 10px 1px var(--color-hover);
+}

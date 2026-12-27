@@ -164,6 +164,13 @@
     background-color: var(--color-secondary-base);
 }
 
+.meme-actions-btn:active {
+    filter: brightness(0.8);
+    box-shadow:
+        inset 0px 0px 0px var(--color-hover),
+        inset 0px 0px 0px var(--color-hover-1);
+}
+
 .meme-actions-btn.btn-save::before {
     content: "\e0bb";
 }

@@ -16,7 +16,7 @@
             <nav class="main-nav">
                 <ul class="flex clean-list">
                     <li><a class="gallery-link active" href="#">Gallery</a></li>
-                    <li><a href="#">Saved</a></li>
+                    <li><a class="saved-link" href="#">Saved</a></li>
                     <li><a href="#">About</a></li>
                 </ul>
             </nav>
@@ -54,6 +54,14 @@
             <section class="meme-grid-container gallery-layout"></section>
         </main>
     </section>
+
+    <section class="meme-saved" hidden>
+        <main class="gallery-container">
+            <section class="meme-saved-container gallery-layout"></section>
+        </main>
+    </section>
+
+
 
     <section class="meme-editor" hidden>
         <main>
@@ -106,10 +114,13 @@
     </section>
 
     <script src="services/util.service.js"></script>
-    <script src="main.js"></script>
+    <script src="services/storage.service.js"></script>
+    <script src="services/savedMeme.service.js"></script>
     <script src="services/meme.service.js"></script>
+    <script src="main.js"></script>
     <script src="controllers/meme.Controller.js"></script>
     <script src="controllers/gallery.Controller.js"></script>
+    <script src="controllers/savedMeme.controller.js"></script>
 
 </body>
 

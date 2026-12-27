@@ -83,6 +83,8 @@ document.querySelector('.gallery-link').addEventListener('click', onShowGallery)
 function onShowGallery(ev) {
     document.querySelector('.meme-editor').hidden = true
     document.querySelector('.meme-gallery').hidden = false
+    document.querySelector('.meme-saved').hidden = true
+    document.querySelector('.saved-link').classList.remove('active')
     this.classList.add('active')
     gIsRandomMeme = false
     clearAllLines()

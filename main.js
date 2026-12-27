@@ -10,6 +10,7 @@ function onInit() {
 
     renderGallery()
     renderKeywords()
+    renderSavedMemes()
     // renderMeme()
 }
 
@@ -21,4 +22,11 @@ function toggleEditorAndGallery() {
     elGallery.hidden = !elGallery.hidden
 }
 
+function toggleEditorAndSaveMemes() {
+    const elEditor = document.querySelector('.meme-editor')
+    const elSavedMemes = document.querySelector('.meme-saved')
+
+    elEditor.hidden = !elEditor.hidden
+    elSavedMemes.hidden = !elSavedMemes.hidden
+}
 
