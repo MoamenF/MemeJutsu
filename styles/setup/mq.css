@@ -29,11 +29,9 @@
 
 @media (min-width: 1000px) {
 
-    .gallery-layout {
-        grid-template-columns: repeat(3, 1fr);
-        column-gap: 15px;
-        row-gap: 15px;
-        padding: 30px;
+    .meme-grid-container {
+        column-count: 3;
+        column-gap: 16px;
     }
 
     .gallery-container {
@@ -78,8 +76,9 @@
 
     }
 
-    .gallery-layout {
-        grid-template-columns: repeat(5, 1fr);
+    .meme-grid-container {
+        column-count: 5;
+        column-gap: 16px;
     }
 }
 

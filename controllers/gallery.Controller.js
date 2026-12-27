@@ -25,26 +25,31 @@ function onImgSelect(elImg) {
         img = getImgById(meme.selectedImgId)
         gIsLineSelected = true
         clearAllLines()
-        addLine()
+
     } else {
         img = elImg
         gIsLineSelected = false
     }
 
     const elSelectedImg = new Image()
-    elSelectedImg.src = img.url
+    
 
     gSelectedImg = elSelectedImg
 
     elSelectedImg.onload = () => {
         gElCanvas.height = (elSelectedImg.naturalHeight / elSelectedImg.naturalWidth) * gElCanvas.width
 
+        if (!gIsRandomMeme) {
+            addLine()
+            
+        }else setDefaultLinePos()  
+        
         toggleEditorAndGallery()
-        // setDefaultLinePos()
         document.querySelector('.gallery-link').classList.remove('active')
-
         renderMeme()
     }
+
+    elSelectedImg.src = img.url
 }
 
 function onSearchMeme(filterBy) {

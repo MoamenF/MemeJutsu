@@ -13,9 +13,7 @@
 }
 
 .main-nav a.active {
-    padding-block-end: 3px;
     color: var(--color-primary-base);
-    /* box-shadow: inset 0px -3px 0px var(--color-neutral-3); */
     background-color: var(--color-neutral-3);
     border-radius: 100rem;
     padding-block: 5px;

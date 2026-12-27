@@ -30,3 +30,11 @@ function toggleEditorAndSaveMemes() {
     elSavedMemes.hidden = !elSavedMemes.hidden
 }
 
+function onSetLang(lang) {
+    setLang(lang)
+
+    document.documentElement.lang = lang
+    document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr'
+
+    doTrans()
+}

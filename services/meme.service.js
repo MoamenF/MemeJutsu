@@ -23,11 +23,27 @@ const gSentences = [
 ]
 
 let gImgs = [
-    { id: 1, url: 'imgs/1.jpg', keywords: ['funny', 'cats'] },
-    { id: 2, url: 'imgs/2.jpg', keywords: ['funny', 'dogs'] },
-    { id: 3, url: 'imgs/3.jpg', keywords: ['cute', 'dogs', 'baby'] },
-    { id: 4, url: 'imgs/4.jpg', keywords: ['cute', 'politics'] },
-    { id: 5, url: 'imgs/5.jpg', keywords: ['cute', 'baby'] },
+    { id: 1, url: 'imgs/asta.jpeg', keywords: ['funny', 'cats'] },
+    { id: 2, url: 'imgs/bleach.jpeg', keywords: ['funny', 'dogs'] },
+    { id: 3, url: 'imgs/code.jpeg', keywords: ['cute', 'dogs', 'baby'] },
+    { id: 4, url: 'imgs/demonslayer2.jpeg', keywords: ['cute', 'politics'] },
+    { id: 5, url: 'imgs/gojo.jpeg', keywords: ['cute', 'baby'] },
+    { id: 6, url: 'imgs/gojo2.jpeg', keywords: ['cute', 'baby'] },
+    { id: 7, url: 'imgs/gojo3.jpeg', keywords: ['cute', 'baby'] },
+    { id: 8, url: 'imgs/hero-academia.jpeg', keywords: ['cute', 'baby'] },
+    { id: 9, url: 'imgs/itachi.jpeg', keywords: ['cute', 'baby'] },
+    { id: 10, url: 'imgs/kuji.jpeg', keywords: ['cute', 'baby'] },
+    { id: 11, url: 'imgs/luffy.jpeg', keywords: ['cute', 'baby'] },
+    { id: 12, url: 'imgs/luffy2.jpeg', keywords: ['cute', 'baby'] },
+    { id: 13, url: 'imgs/luffy3.jpeg', keywords: ['cute', 'baby'] },
+    { id: 14, url: 'imgs/naji2.jpeg', keywords: ['cute', 'baby'] },
+    { id: 15, url: 'imgs/obito.jpeg', keywords: ['cute', 'baby'] },
+    { id: 16, url: 'imgs/Samurai.jpeg', keywords: ['cute', 'baby'] },
+    { id: 17, url: 'imgs/shiki.jpeg', keywords: ['cute', 'baby'] },
+    { id: 18, url: 'imgs/solo2.jpeg', keywords: ['cute', 'baby'] },
+    { id: 19, url: 'imgs/solo.jpeg', keywords: ['cute', 'baby'] },
+    { id: 20, url: 'imgs/Sukuna.jpeg', keywords: ['cute', 'baby'] },
+    { id: 21, url: 'imgs/trigun.jpeg', keywords: ['cute', 'baby'] },
 ]
 
 let gMeme = {
@@ -101,7 +117,7 @@ function addLine() {
     gMeme.lines.push({
         txt: 'Add Text Here',
         size: 45,
-        color: 'red',
+        color: 'green',
         align: 'center',
         font: 'impact',
         pos: { x: gElCanvas.width * 0.5 + offset, y: gElCanvas.height * 0.5 + offset },

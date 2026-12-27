@@ -15,9 +15,16 @@
             <div class="main-logo">MemeJutsu</div>
             <nav class="main-nav">
                 <ul class="flex clean-list">
-                    <li><a class="gallery-link active" href="#">Gallery</a></li>
-                    <li><a class="saved-link" href="#">Saved</a></li>
-                    <li><a href="#">About</a></li>
+                    <li><a class="gallery-link active" data-trans="gallery" href="#">Gallery</a></li>
+                    <li><a class="saved-link" data-trans="saved" href="#">Saved</a></li>
+                    <li><a data-trans="about" href="#">About</a></li>
+
+                    <div class="select-wrapper">
+                        <select class="lang" onchange="onSetLang(this.value)">
+                            <option value="en">English</option>
+                            <option value="he">עברית</option>
+                        </select>
+                    </div>
                 </ul>
             </nav>
         </div>
@@ -51,13 +58,13 @@
 
             </section>
 
-            <section class="meme-grid-container gallery-layout"></section>
+            <section class="meme-grid-container"></section>
         </main>
     </section>
 
     <section class="meme-saved" hidden>
         <main class="gallery-container">
-            <section class="meme-saved-container gallery-layout"></section>
+            <section class="meme-saved-container"></section>
         </main>
     </section>
 
@@ -103,9 +110,9 @@
                 </section>
 
                 <section class="meme-actions">
-                    <a href="#" class="meme-actions-btn btn-save" onclick="onSaveMeme(this)">Save</a>
-                    <a href="#" class="meme-actions-btn  btn-share" onclick="onShareMeme(this)">Share</a>
-                    <a href="#" class="meme-actions-btn btn-download" download="Meme-01"
+                    <a href="#" class="meme-actions-btn btn-save" data-trans="save" onclick="onSaveMeme(this)">Save</a>
+                    <a href="#" class="meme-actions-btn  btn-share" data-trans="share" onclick="onShareMeme(this)">Share</a>
+                    <a href="#" class="meme-actions-btn btn-download" data-trans="download" download="Meme-01"
                         onclick="onDownloadMeme(this)">Download</a>
                 </section>
 
@@ -113,6 +120,7 @@
         </main>
     </section>
 
+    <script src="services/i18n.service.js"></script>
     <script src="services/util.service.js"></script>
     <script src="services/storage.service.js"></script>
     <script src="services/savedMeme.service.js"></script>

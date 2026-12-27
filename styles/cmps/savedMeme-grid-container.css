@@ -1,0 +1,14 @@
+.meme-saved-container img {
+
+    display: block;
+    width: 100%;
+    border-radius: .6rem;
+    box-shadow: 0 4px 10px 1px var(--color-hover);
+    margin-bottom: 16px;
+    break-inside: avoid;
+}
+
+.meme-saved-container {
+    column-count: 5;
+    column-gap: 16px;
+}

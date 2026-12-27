@@ -172,6 +172,7 @@ function onDown(ev) {
     const clickedLineIdx = isLineClicked(pos)
     if (clickedLineIdx === -1) {
         gIsLineSelected = false
+        meme.selectedLineIdx = null
         renderMeme()
         return
     }

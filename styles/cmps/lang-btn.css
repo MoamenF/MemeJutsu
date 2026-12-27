@@ -1,0 +1,29 @@
+.lang {
+    width: 100%;
+    appearance: none;
+    cursor: pointer;
+
+    color: var(--color-primary-base);
+    border-radius: 100rem;
+    padding-block: 8px;
+    padding-inline: 15px;
+    padding-inline-end: 30px;
+
+
+}
+
+.select-wrapper {
+    position: relative;
+}
+
+.select-wrapper::after {
+    position: absolute;
+    content: "\f0d7";
+    font-family: fa;
+    font-size: 1rem;
+    color: var(--color-primary-base);
+    inset-inline-end: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
