@@ -4,6 +4,7 @@
 
 .gallery-container {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 40px;
     margin-block: 20px;
     padding: 20px;
