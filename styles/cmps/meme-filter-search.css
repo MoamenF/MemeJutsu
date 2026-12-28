@@ -1,6 +1,7 @@
 .filter-container {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     gap: 20px;
     width: 100%;
 }
@@ -100,7 +101,7 @@ fieldset {
     width: 100%;
     height: 3.5rem;
     padding: 10px;
-    padding-inline: 20px;
+    padding-inline: 30px;
     background-color: var(--color-neutral-4);
     border: 1px solid var(--color-neutral-2);
     border-radius: 50px;
@@ -115,7 +116,9 @@ fieldset {
 .random-meme-btn {
     display: grid;
     place-items: center;
-    padding-block: 12px;
+    width: fit-content;
+    height: fit-content;
+    padding-block: 15px;
     padding-inline: 20px;
     border-radius: 100rem;
     border: none;

@@ -23,27 +23,27 @@ const gSentences = [
 ]
 
 let gImgs = [
-    { id: 1, url: 'imgs/asta.jpeg', keywords: ['funny', 'cats'] },
-    { id: 2, url: 'imgs/bleach.jpeg', keywords: ['funny', 'dogs'] },
-    { id: 3, url: 'imgs/code.jpeg', keywords: ['cute', 'dogs', 'baby'] },
-    { id: 4, url: 'imgs/demonslayer2.jpeg', keywords: ['cute', 'politics'] },
-    { id: 5, url: 'imgs/gojo.jpeg', keywords: ['cute', 'baby'] },
-    { id: 6, url: 'imgs/gojo2.jpeg', keywords: ['cute', 'baby'] },
-    { id: 7, url: 'imgs/gojo3.jpeg', keywords: ['cute', 'baby'] },
-    { id: 8, url: 'imgs/hero-academia.jpeg', keywords: ['cute', 'baby'] },
-    { id: 9, url: 'imgs/itachi.jpeg', keywords: ['cute', 'baby'] },
-    { id: 10, url: 'imgs/kuji.jpeg', keywords: ['cute', 'baby'] },
-    { id: 11, url: 'imgs/luffy.jpeg', keywords: ['cute', 'baby'] },
-    { id: 12, url: 'imgs/luffy2.jpeg', keywords: ['cute', 'baby'] },
-    { id: 13, url: 'imgs/luffy3.jpeg', keywords: ['cute', 'baby'] },
-    { id: 14, url: 'imgs/naji2.jpeg', keywords: ['cute', 'baby'] },
-    { id: 15, url: 'imgs/obito.jpeg', keywords: ['cute', 'baby'] },
-    { id: 16, url: 'imgs/Samurai.jpeg', keywords: ['cute', 'baby'] },
-    { id: 17, url: 'imgs/shiki.jpeg', keywords: ['cute', 'baby'] },
-    { id: 18, url: 'imgs/solo2.jpeg', keywords: ['cute', 'baby'] },
-    { id: 19, url: 'imgs/solo.jpeg', keywords: ['cute', 'baby'] },
-    { id: 20, url: 'imgs/Sukuna.jpeg', keywords: ['cute', 'baby'] },
-    { id: 21, url: 'imgs/trigun.jpeg', keywords: ['cute', 'baby'] },
+    { id: 1, url: 'imgs/asta.jpeg', keywords: ['black-clover', 'asta'] },
+    { id: 2, url: 'imgs/bleach.jpeg', keywords: ['bleach'] },
+    { id: 3, url: 'imgs/code.jpeg', keywords: ['code', 'shadow'] },
+    { id: 4, url: 'imgs/demonslayer2.jpeg', keywords: ['demon-slayer'] },
+    { id: 5, url: 'imgs/gojo.jpeg', keywords: ['gojo', 'jujutsu kaisen'] },
+    { id: 6, url: 'imgs/gojo2.jpeg', keywords: ['gojo', 'jujutsu kaisen'] },
+    { id: 7, url: 'imgs/gojo3.jpeg', keywords: ['gojo', 'jujutsu kaisen'] },
+    { id: 8, url: 'imgs/hero-academia.jpeg', keywords: ['hero', 'hero-academia'] },
+    { id: 9, url: 'imgs/itachi.jpeg', keywords: ['naruto', 'itachi'] },
+    { id: 10, url: 'imgs/kuji.jpeg', keywords: ['kuji', 'TougenAnki'] },
+    { id: 11, url: 'imgs/luffy.jpeg', keywords: ['one-piece', 'luffy'] },
+    { id: 12, url: 'imgs/luffy2.jpeg', keywords: ['one-piece', 'luffy'] },
+    { id: 13, url: 'imgs/luffy3.jpeg', keywords: ['one-piece', 'luffy'] },
+    { id: 14, url: 'imgs/naji2.jpeg', keywords: ['naji', 'football'] },
+    { id: 15, url: 'imgs/obito.jpeg', keywords: ['naruto', 'obito'] },
+    { id: 16, url: 'imgs/Samurai.jpeg', keywords: ['samurai'] },
+    { id: 17, url: 'imgs/shiki.jpeg', keywords: ['shiki', 'TougenAnki'] },
+    { id: 18, url: 'imgs/solo2.jpeg', keywords: ['solo-leveling', 'jinwoo'] },
+    { id: 19, url: 'imgs/solo.jpeg', keywords: ['solo-leveling', 'jinwoo'] },
+    { id: 20, url: 'imgs/Sukuna.jpeg', keywords: ['sukuna', 'jujutsu kaisen'] },
+    { id: 21, url: 'imgs/trigun.jpeg', keywords: ['trigun', 'action'] },
 ]
 
 let gMeme = {
@@ -52,7 +52,7 @@ let gMeme = {
     lines: []
 }
 
-let gKeywordSearchCountMap = { 'funny': 9, 'cats': 4, 'baby': 2, 'politics': 8, 'dogs': 5, 'cute': 10 }
+let gKeywordSearchCountMap = { 'luffy': 9, 'TougenAnki': 4, 'football': 2, 'naruto': 8, 'jinwoo': 5,}
 
 function getMeme() {
     return gMeme
