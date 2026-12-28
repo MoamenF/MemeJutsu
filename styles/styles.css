@@ -21,6 +21,7 @@
 @import url('cmps/savedMemes-buttons.css');
 @import url('cmps/savedMeme-grid-container.css');
 @import url('cmps/lang-btn.css');
+@import url('cmps/main-screen.css');
 
 /* MQ */
 @import url('setup/mq.css');

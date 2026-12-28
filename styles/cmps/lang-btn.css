@@ -3,13 +3,9 @@
     appearance: none;
     cursor: pointer;
 
-    color: var(--color-primary-base);
-    border-radius: 100rem;
-    padding-block: 8px;
-    padding-inline: 15px;
-    padding-inline-end: 30px;
-
-
+    color: var(--color-neutral-3);
+    padding-block: 15px;
+    padding-inline: 20px;
 }
 
 .select-wrapper {
@@ -21,7 +17,7 @@
     content: "\f0d7";
     font-family: fa;
     font-size: 1rem;
-    color: var(--color-primary-base);
+    color: var(--color-neutral-3);
     inset-inline-end: 12px;
     top: 50%;
     transform: translateY(-50%);

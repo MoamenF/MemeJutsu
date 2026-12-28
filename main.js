@@ -38,3 +38,18 @@ function onSetLang(lang) {
 
     doTrans()
 }
+
+function toggleMobileMenu() {
+    document.body.classList.toggle('menu-open')
+}
+
+
+document.querySelector('.gallery-link').addEventListener('click', () =>{
+    if (document.body.classList.contains('menu-open')) toggleMobileMenu()
+})
+
+document.querySelector('.saved-link').addEventListener('click', () =>{
+    if (document.body.classList.contains('menu-open')) toggleMobileMenu()
+})
+
+

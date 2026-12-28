@@ -9,4 +9,12 @@
     padding: 20px;
     border-radius: 15px;
     background-color: var(--color-neutral-2);
+
+    max-height: 90vh;
+    overflow-y: auto;
+
+    scrollbar-width: thick;
+    scrollbar-color: var(--color-primary-base) #00000000;
 }
+
+

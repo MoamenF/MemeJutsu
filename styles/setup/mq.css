@@ -1,15 +1,55 @@
 /* MOBILE ONLY */
 
+@media (max-width: 850px) {
+    .main-nav {
+        position: fixed;
+        top: 0;
+        right: 0;
+        background-color: var(--color-neutral-2);
+        min-width: 200px;
+        height: 100vh;
+        border-inline-start: 1px solid var(--color-primary--1);
+        transform: translateX(100%);
+        transition: transform .6s, box-shadow .6s;
+        z-index: 20;
+    }
 
+    body.menu-open .main-nav {
+        transform: translateX(0%);
+        box-shadow: -2px -2px 20px 0px var(--color-primary-base);
+    }
 
-/* SMALL */
+    .main-nav>ul {
+        flex-direction: column;
+    }
 
-@media (max-width: 650px) {}
+    .main-nav>ul>li {
+        border-block-end: 1px solid var(--color-primary-base);
+    }
 
+    .main-nav a:not(.active):hover {
+        background-color: var(--color-primary-base);
+    }
+
+    .lang {
+        background-color: var(--color-primary-base);
+        padding-block: 15px;
+        padding-inline: 20px;
+    }
+
+    .select-wrapper {
+        margin-block-start: 80vh;
+    }
+}
 
 /* MEDIUM */
 
-@media (min-width: 650px) {
+@media (min-width: 850px) {
+
+    .mobile-menu {
+        display: none;
+    }
+
     .meme-actions {
         flex-direction: row;
         justify-content: space-between;
@@ -23,13 +63,17 @@
         padding-block: 12px;
     }
 
-}
-
-/* GALLERY MEDIUM */
-
-@media (min-width: 1000px) {
+    .main-nav ul {
+        gap: 50px;
+        align-items: center;
+    }
 
     .meme-grid-container {
+        column-count: 3;
+        column-gap: 16px;
+    }
+
+    .meme-saved-container {
         column-count: 3;
         column-gap: 16px;
     }
@@ -38,6 +82,77 @@
         gap: 40px;
         margin-block: 20px;
         padding: 40px;
+    }
+
+    .main-nav a.active {
+        color: var(--color-primary-base);
+        background-color: var(--color-neutral-3);
+        border-radius: 100rem;
+        padding-block: 5px;
+        padding-inline: 15px;
+        cursor: default;
+    }
+
+      .main-nav a:not(.active):hover {
+        color: var(--color-neutral-2);
+        transition: filter .2s;
+    }
+
+    .main-nav a {
+        color: var(--color-neutral-3);
+        text-decoration: none;
+        transition: color .4s;
+    }
+
+    /* .main-nav a.active {
+        color: var(--color-primary-base);
+        background-color: var(--color-neutral-3);
+        cursor: default;
+    } */
+
+    .main-nav a:hover {
+        color: var(--color-primary-base);
+    }
+
+    .lang {
+        width: 100%;
+        appearance: none;
+        cursor: pointer;
+
+        color: var(--color-primary-base);
+        border-radius: 100rem;
+        padding-block: 8px;
+        padding-inline: 15px;
+        padding-inline-end: 30px;
+    }
+
+    .select-wrapper {
+        position: relative;
+    }
+
+    .select-wrapper::after {
+        color: var(--color-primary-base);
+    }
+}
+
+
+
+/* LARGE */
+
+@media (min-width: 1200px) {
+    .meme-editor main {
+        flex-direction: row;
+
+    }
+
+    .meme-grid-container {
+        column-count: 4;
+        column-gap: 16px;
+    }
+
+    .meme-saved-container {
+        column-count: 4;
+        column-gap: 16px;
     }
 
     .meme-filter-search {
@@ -65,22 +180,3 @@
     }
 
 }
-
-
-
-/* LARGE */
-
-@media (min-width: 1400px) {
-    .meme-editor main {
-        flex-direction: row;
-
-    }
-
-    .meme-grid-container {
-        column-count: 5;
-        column-gap: 16px;
-    }
-}
-
-
-/* GALLERY */

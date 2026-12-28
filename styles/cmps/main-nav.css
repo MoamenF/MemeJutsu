@@ -2,27 +2,23 @@
     box-sizing: border-box;
 }
 
-.main-nav ul {
-    gap: 50px;
-    align-items: center;
-}
-
 .main-nav a {
+    display: flex;
+    padding: 15px 20px;
     color: var(--color-neutral-3);
     text-decoration: none;
+    transition: background-color .4s;
 }
 
 .main-nav a.active {
     color: var(--color-primary-base);
     background-color: var(--color-neutral-3);
-    border-radius: 100rem;
-    padding-block: 5px;
-    padding-inline: 15px;
     cursor: default;
 }
 
-.main-nav a:hover {
-    color: var(--color-neutral-2);
-    /* filter: contrast(0.7); */
-    transition: filter .2s;
-}
+/* .main-nav a:active {
+    color: var(--color-primary-base);
+    background-color: var(--color-neutral-3);
+    cursor: default;
+} */
+

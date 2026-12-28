@@ -7,3 +7,14 @@
     background: linear-gradient(to right, var(--color-primary-base), var(--color-secondary-base));
 }
 
+.mobile-menu {
+    background-color: transparent;
+    border: none;
+}
+
+.mobile-menu::after {
+    content: "\f0c9";
+    font-family: fa;
+    font-size: 20px;
+    color: var(--color-neutral-3);
+}
