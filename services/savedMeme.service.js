@@ -30,7 +30,8 @@ function _createMeme(data) {
     console.log('working')
     return {
         id: 'meme' + getRandomInt(100, 900),
-        img: data
+        img: data,
+        meme: structuredClone(getMeme())
     }
 }
 

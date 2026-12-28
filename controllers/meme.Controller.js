@@ -12,14 +12,14 @@ function renderMeme() {
     let line = meme.lines[meme.selectedLineIdx]
     const img = gSelectedImg
 
+    gCtx.clearRect(0, 0, gElCanvas.width, gElCanvas.height)
+    gElCanvas.height = (img.naturalHeight / img.naturalWidth) * gElCanvas.width
     gCtx.drawImage(img, 0, 0, gElCanvas.width, gElCanvas.height)
 
 
     lines.forEach(line => {
         drawText(line.txt, line.color, line.size, line.pos.x, line.pos.y, line)
-        // console.log('line.pos:', line.pos)
-        // console.log('line.bounds.width:', line.bounds.width)
-        // console.log('line.bounds.height:', line.bounds.height)
+
         if (line.isUnderLine) {
             const lineStartX = line.pos.x - line.bounds.posX - 10
             const lineStartY = line.pos.y + line.bounds.posY + 5
@@ -39,14 +39,11 @@ function renderMeme() {
         const inputTxt = line.txt ? line.txt : ''
         document.querySelector('.meme-txt-input').value = inputTxt
         document.querySelector('.color-label').style.setProperty('--color-neutral-base', line.color)
-        // const recWidth = line.bounds.width * 1.1
-        // const recHeight = line.bounds.height * 1.4
+
         const recWidth = line.bounds.width + 20
         const recHeight = line.bounds.height + 20
         const recPosX = line.pos.x - line.bounds.posX - 10
         const recPosY = line.pos.y - line.bounds.posY - 10
-        // console.log('recPosX:', recPosX)
-        // console.log('recPosY:', recPosY)
 
         drawRect(recPosX, recPosY, recWidth, recHeight)
 
@@ -306,7 +303,7 @@ function getEvPos(ev) {
     return pos
 }
 
-const emojies = ['😍', '😂', '😁', '😆']
+const emojies = ['😍', '😂', '🔥', '😆']
 const elStickers = document.querySelector('.stickers')
 
 const strHTMLs = emojies.map(emoji => `<button class="emoji" onclick="onSetEmojiLine(this)">${emoji}</button>`)

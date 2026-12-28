@@ -18,24 +18,30 @@ function onRemoveSavedMeme(memeId) {
     renderSavedMemes()
 }
 
-function onSelectSavedMeme(memeId) {
-    const savedMeme = getMemeById(memeId)
-
+function onSelectSavedMeme(memId) {
+    const selectedMeme = getMemeById(memId)
+    console.log('selectedMeme:', selectedMeme)
     const img = new Image()
-    img.onload = () => coverCanvasWithImg(img)
+    img.onload = () => {
+        gSelectedImg = img
+        setMeme(selectedMeme.meme)
+        renderMeme()
+    }
 
-    img.src = savedMeme.img
+    // coverCanvasWithImg(img)
+    const imgUrl = getImgById(selectedMeme.meme.selectedImgId).url
+    console.log('imgUrl:', imgUrl)
+    img.src = imgUrl
 
     toggleEditorAndSaveMemes()
-     document.querySelector('.saved-link').classList.remove('active')
+    document.querySelector('.saved-link').classList.remove('active')
 }
 
-function coverCanvasWithImg(img) {
-    gCtx.clearRect(0, 0, gElCanvas.width, gElCanvas.height)
-    gElCanvas.height = (img.naturalHeight / img.naturalWidth) * gElCanvas.width
-    gCtx.drawImage(img, 0, 0, gElCanvas.width, gElCanvas.height)
-
-}
+// function coverCanvasWithImg(img) {
+//     gCtx.clearRect(0, 0, gElCanvas.width, gElCanvas.height)
+//     gElCanvas.height = (img.naturalHeight / img.naturalWidth) * gElCanvas.width
+//     gCtx.drawImage(img, 0, 0, gElCanvas.width, gElCanvas.height)
+// }
 
 document.querySelector('.saved-link').addEventListener('click', onShowSaved)
 

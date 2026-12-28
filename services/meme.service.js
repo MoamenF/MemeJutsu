@@ -58,6 +58,10 @@ function getMeme() {
     return gMeme
 }
 
+function setMeme(meme) {
+    gMeme = structuredClone(meme)
+}
+
 function getImgs(FilterBy = {}) {
     let imgs = gImgs
 

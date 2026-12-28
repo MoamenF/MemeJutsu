@@ -152,6 +152,7 @@
     box-shadow:
         inset 0px -3px 0px var(--color-hover),
         inset 0px 3px 0px var(--color-hover-1);
+    touch-action: manipulation;
 }
 
 .meme-actions-btn::before {
@@ -189,4 +190,8 @@
 
 .meme-actions-btn.btn-download::before {
     content: "\f019";
+}
+
+.emoji {
+    touch-action: manipulation;
 }
