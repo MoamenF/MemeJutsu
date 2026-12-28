@@ -40,6 +40,13 @@
     .select-wrapper {
         margin-block-start: 80vh;
     }
+
+    .meme-filter-keywords {
+        overflow-x: auto;
+        scrollbar-width: none;
+
+    }
+
 }
 
 /* MEDIUM */
@@ -93,7 +100,7 @@
         cursor: default;
     }
 
-      .main-nav a:not(.active):hover {
+    .main-nav a:not(.active):hover {
         color: var(--color-neutral-2);
         transition: filter .2s;
     }
@@ -174,9 +181,15 @@
     }
 
     .filter-container {
-        justify-content: space-between;
-        gap: 20px;
-        width: 60%;
+        /* width: 60%; */
+        flex: 1.2;
+        min-width: 0;
+
+    }
+
+    fieldset {
+        flex: 1;
+        min-width: 0;
     }
 
 }

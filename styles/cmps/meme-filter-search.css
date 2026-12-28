@@ -1,3 +1,11 @@
+.meme-filter-search {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    gap: 15px;
+}
+
 .filter-container {
     display: flex;
     justify-content: space-between;
@@ -5,14 +13,6 @@
     gap: 20px;
     width: 100%;
     min-width: 0;
-}
-
-.meme-filter-search {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    min-width: 0;
-    gap: 15px;
 }
 
 fieldset {
@@ -30,7 +30,6 @@ fieldset {
     background-color: var(--color-neutral-1);
     box-shadow:
         inset 0px -4px 0px var(--color-hover);
-
 }
 
 .search {
@@ -43,7 +42,7 @@ fieldset {
 .meme-search-input {
     border: none;
     width: 100%;
-    height: 3.5rem;
+    padding: 10px;
     border-radius: 50px;
     font-size: 1.3rem;
     color: var(--color-neutral-3);
@@ -58,20 +57,6 @@ fieldset {
 .meme-search-input::placeholder {
     opacity: .5;
 }
-
-/* .meme-search-input {
-    width: 100%;
-    height: 3.5rem;
-    border: 1px solid var(--color-neutral-2);
-    border-radius: 50px;
-    text-align: left;
-    font-size: 1.3rem;
-    color: var(--color-neutral-3);
-    padding-inline-start: 30px;
-    background-color: var(--color-neutral-1);
-    box-shadow:
-        inset 0px -4px 0px var(--color-hover);
-} */
 
 .search::after {
     position: absolute;
@@ -100,7 +85,6 @@ fieldset {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    /* width: 100%; */
     height: 3.5rem;
     padding: 10px;
     padding-inline: 30px;
@@ -111,9 +95,6 @@ fieldset {
     flex-wrap: nowrap;
     flex: 1;
     min-width: 0;
-    overflow-x: auto;
-    scrollbar-width: none;
-    /* justify-content: flex-start; */
 }
 
 .keyword {
