@@ -4,6 +4,17 @@ let gfileSuffixCounter = 0
 let gIsLineSelected = false
 let gStartPos
 let gClickedLineIdx
+let gRecHandleClicked
+let gInitialFontSize
+let gInitialDistance
+let gIsLineResize = false
+
+let gResizeHandles = {
+    handleWidth: 15,
+    handleHeight: 15,
+    recHandles: []
+}
+
 
 function renderMeme() {
     const meme = getMeme()
@@ -45,8 +56,22 @@ function renderMeme() {
         const recPosX = line.pos.x - line.bounds.posX - 10
         const recPosY = line.pos.y - line.bounds.posY - 10
 
+        const recHandleWidth = gResizeHandles.handleWidth
+        const recHandleHeight = gResizeHandles.handleHeight
+        const recHandles = [
+            { x: recPosX - recHandleWidth * 0.5, y: recPosY - recHandleHeight * 0.5 }, //top-left
+            { x: recPosX + recWidth - recHandleWidth * 0.5, y: recPosY - recHandleHeight * 0.5 }, //top-right
+            { x: recPosX - recHandleWidth * 0.5, y: recPosY + recHeight - recHandleHeight * 0.5 }, //bottom-left
+            { x: recPosX + recWidth - recHandleWidth * 0.5, y: recPosY + recHeight - recHandleHeight * 0.5 }, //bottom-right
+        ]
+
+        gResizeHandles.recHandles = recHandles
+
         drawRect(recPosX, recPosY, recWidth, recHeight)
 
+        recHandles.forEach(recHandle => {
+            drawRectHandles(recHandle.x, recHandle.y, recHandleWidth, recHandleHeight)
+        })
     }
 }
 
@@ -80,6 +105,16 @@ function drawLine(x, y, xEnd, yEnd) {
     gCtx.stroke()
 }
 
+function drawRect(x, y, w, h) {
+    gCtx.strokeStyle = '#0468f4'
+    gCtx.strokeRect(x, y, w, h)
+}
+
+function drawRectHandles(x, y, w, h) {
+    gCtx.fillStyle = '#0468f4'
+    gCtx.fillRect(x, y, w, h)
+}
+
 function onChangeAlignment(elBtn) {
     const meme = getMeme()
     let line = meme.lines[meme.selectedLineIdx]
@@ -99,6 +134,7 @@ function onAddText(elInput) {
     const txt = elInput.value
     setLineTxt(txt)
     renderMeme()
+    updateInlineInputBounds()
 }
 
 function onSetColor(elColor) {
@@ -156,10 +192,7 @@ function onMemeFont(elFont) {
     renderMeme()
 }
 
-function drawRect(x, y, w, h) {
-    gCtx.strokeStyle = 'black'
-    gCtx.strokeRect(x, y, w, h)
-}
+
 
 function onDown(ev) {
     const meme = getMeme()
@@ -167,12 +200,34 @@ function onDown(ev) {
     const pos = getEvPos(ev)
 
     const clickedLineIdx = isLineClicked(pos)
-    if (clickedLineIdx === -1) {
+
+    if (isRecHandleClicked(pos)) {
+        gIsLineResize = true
+        document.body.style.cursor = 'ns-resize'
+        gInitialFontSize = lines[meme.selectedLineIdx].size
+
+        const distance = Math.sqrt(
+            (lines[meme.selectedLineIdx].pos.x - pos.x) ** 2 +
+            (lines[meme.selectedLineIdx].pos.y - pos.y) ** 2
+        )
+
+        gInitialDistance = distance
+        // console.log('gInitialDistance:', gInitialDistance)
+
+        return
+    }
+
+    if (clickedLineIdx === -1 && !gIsLineResize) {
+        const elCanvasInput = document.querySelector('.canvas-txt-input')
+        elCanvasInput.hidden = true
         gIsLineSelected = false
+        gIsLineResize = false
         meme.selectedLineIdx = null
         renderMeme()
         return
     }
+    // console.log('gIsLineResize:', gIsLineResize)
+
     gIsLineSelected = true
     const clickedLine = lines[clickedLineIdx]
     meme.selectedLineIdx = clickedLineIdx
@@ -186,14 +241,36 @@ function onDown(ev) {
     document.body.style.cursor = 'move'
     renderMeme()
     document.addEventListener('keydown', onKeyDown)
+
+
 }
 
 function onMove(ev) {
     const meme = getMeme()
+    const lines = meme.lines
+    const pos = getEvPos(ev)
+
+    if (gIsLineResize) {
+        const clickedLine = lines[gClickedLineIdx]
+        console.log('clickedLine:', clickedLine)
+        const newDistance = Math.sqrt(
+            (clickedLine.pos.x - pos.x) ** 2 +
+            (clickedLine.pos.y - pos.y) ** 2
+        )
+
+        const newFontSize = gInitialFontSize * (newDistance / gInitialDistance)
+
+        setNewFontSize(newFontSize)
+
+        renderMeme()
+
+        return
+    }
+
     const { isDrag } = meme.lines[gClickedLineIdx]
     if (!isDrag) return
 
-    const pos = getEvPos(ev)
+    // const pos = getEvPos(ev)
 
     const dX = pos.x - gStartPos.x
     const dY = pos.y - gStartPos.y
@@ -205,10 +282,68 @@ function onMove(ev) {
 }
 
 function onUp(ev) {
+    gIsLineResize = false
     document.body.style.cursor = 'default'
     setLineDrag(false, gClickedLineIdx)
 
 }
+
+function onDoubleClick(ev) {
+    console.log('DoubleClick')
+    const elCanvasInput = document.querySelector('.canvas-txt-input')
+
+
+    const meme = getMeme()
+    const lines = meme.lines
+    const pos = getEvPos(ev)
+
+    gIsLineSelected = true
+    const clickedLineIdx = isLineClicked(pos)
+    gClickedLineIdx = clickedLineIdx
+
+    if (clickedLineIdx === -1) {
+        console.log('-1')
+
+        gIsLineSelected = false
+        meme.selectedLineIdx = null
+        renderMeme()
+        return
+    }
+
+    const line = lines[clickedLineIdx]
+    console.log('lines[clickedLineIdx]:', line)
+
+    updateInlineInputBounds()
+
+    elCanvasInput.style.fontSize = `${line.size}px`
+    elCanvasInput.style.color = line.color
+    elCanvasInput.style.textAlign = line.align
+    elCanvasInput.style.fontFamily = line.font
+
+    elCanvasInput.value = line.txt
+    elCanvasInput.hidden = false
+    elCanvasInput.focus()
+    elCanvasInput.select()
+
+}
+
+function updateInlineInputBounds() {
+    const elCanvasInput = document.querySelector('.canvas-txt-input')
+    const meme = getMeme()
+    const lines = meme.lines
+
+    const line = lines[gClickedLineIdx]
+
+    elCanvasInput.style.left = `${line.pos.x - line.bounds.posX + 2}px`
+    elCanvasInput.style.top = `${line.pos.y - line.bounds.posY}px`
+    elCanvasInput.style.width = `${line.bounds.width}px`
+    elCanvasInput.style.height = `${line.bounds.height}px`
+
+
+
+
+}
+
 
 function onDownloadMeme(elLink) {
     gIsLineSelected = false
@@ -250,7 +385,6 @@ async function onShareMeme() {
         }
     }
 }
-// document.addEventListener('keydown', onKeyDown)
 
 function onKeyDown(ev) {
     switch (ev.key) {

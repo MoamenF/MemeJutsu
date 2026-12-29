@@ -7,6 +7,9 @@ let gCtx
 function onInit() {
     gElCanvas = document.querySelector('canvas')
     gCtx = gElCanvas.getContext('2d')
+    
+    gElCanvas.addEventListener('dblclick', onDoubleClick)
+
 
     renderGallery()
     renderKeywords()
@@ -44,11 +47,11 @@ function toggleMobileMenu() {
 }
 
 
-document.querySelector('.gallery-link').addEventListener('click', () =>{
+document.querySelector('.gallery-link').addEventListener('click', () => {
     if (document.body.classList.contains('menu-open')) toggleMobileMenu()
 })
 
-document.querySelector('.saved-link').addEventListener('click', () =>{
+document.querySelector('.saved-link').addEventListener('click', () => {
     if (document.body.classList.contains('menu-open')) toggleMobileMenu()
 })
 

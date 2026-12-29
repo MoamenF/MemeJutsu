@@ -62,6 +62,10 @@ function setMeme(meme) {
     gMeme = structuredClone(meme)
 }
 
+ function setNewFontSize(fontSize) {
+    gMeme.lines[gClickedLineIdx].size = fontSize
+}
+
 function getImgs(FilterBy = {}) {
     let imgs = gImgs
 
@@ -146,13 +150,26 @@ function deleteLine() {
 }
 
 function isLineClicked(clickedPos) {
-    console.log('checking..')
+    // console.log('checking..')
     const lines = gMeme.lines
     return lines.findIndex(line => {
         if (clickedPos.x >= (line.pos.x - line.bounds.posX) && clickedPos.x <= (line.pos.x - line.bounds.posX + line.bounds.width)
             && clickedPos.y >= (line.pos.y - line.bounds.posY) && clickedPos.y <= (line.pos.y - line.bounds.posY + line.bounds.height)) {
             return line
         }
+    })
+}
+
+function isRecHandleClicked(clickedPos) {
+    // console.log('checking..')
+
+    const handleWidth = gResizeHandles.handleWidth
+    const handleHeight = gResizeHandles.handleHeight
+    const handles = gResizeHandles.recHandles
+
+    return handles.some(handle => {
+        return clickedPos.x >= (handle.x) && clickedPos.x <= (handle.x + handleWidth) &&
+                clickedPos.y >= (handle.y) && clickedPos.y <= (handle.y + handleHeight)
     })
 }
 

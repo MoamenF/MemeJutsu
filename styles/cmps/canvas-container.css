@@ -10,3 +10,14 @@
     transform: translate(-50%,-50%);
     width: min(160%, 100vw);
 }
+
+.canvas-txt-input {
+    position: absolute;
+    background-color: transparent;
+    padding: 0;
+    margin: 0;
+    border: none;
+    outline: none;
+    box-sizing: border-box;
+    line-height: 1;
+}

@@ -77,13 +77,14 @@
         <main>
             <div class="canvas-container">
                 <div class="bg"><img src="bg/rayline.png" alt=""></div>
+                 <input oninput="onAddText(this)" class="canvas-txt-input" type="text" name="meme-txt" id="meme-txt" hidden>
                 <canvas width="500" height="500" onmousedown="onDown(event)" onmousemove="onMove(event)"
                     onmouseup="onUp()" ontouchstart="onDown(event)" ontouchmove="onMove(event)"
                     ontouchend="onUp()"></canvas>
             </div>
             <aside class="meme-inspector">
                 <input oninput="onAddText(this)" class="meme-txt-input" type="text" name="meme-txt" id="meme-txt"
-                    placeholder="Add text here">
+                    placeholder="">
 
                 <section class="line-actions">
                     <button class="switch-line button" onclick="onSwitchLine()"></button>

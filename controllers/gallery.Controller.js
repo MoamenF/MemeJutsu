@@ -24,6 +24,7 @@ function onImgSelect(elImg) {
         setImg(imgId)
         img = getImgById(meme.selectedImgId)
         gIsLineSelected = true
+        gClickedLineIdx = 0
         clearAllLines()
 
     } else {

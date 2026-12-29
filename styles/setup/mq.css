@@ -11,6 +11,10 @@
         transition: transform .6s, box-shadow .6s;
         z-index: 20;
     }
+
+    .main-nav a {
+        font-size: 1.5rem;
+    }
     
     html[dir="ltr"] .main-nav {
         transform: translateX(100%);
