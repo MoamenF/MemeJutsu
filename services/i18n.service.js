@@ -25,6 +25,10 @@ const gTrans = {
         en: 'Save',
         he: 'שמור'
     },
+    flexible: {
+        en: 'Flexible',
+        he: 'מימ אקראי'
+    },
 }
 
 let gCurrLang = 'en'
@@ -48,4 +52,5 @@ function doTrans() {
         const transKey = el.dataset.trans
         el.textContent = getTrans(transKey)
     })
+    if (document.body.classList.contains('menu-open')) toggleMobileMenu()
 }
