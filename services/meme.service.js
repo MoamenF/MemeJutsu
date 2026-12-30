@@ -150,7 +150,6 @@ function deleteLine() {
 }
 
 function isLineClicked(clickedPos) {
-    // console.log('checking..')
     const lines = gMeme.lines
     return lines.findIndex(line => {
         if (clickedPos.x >= (line.pos.x - line.bounds.posX) && clickedPos.x <= (line.pos.x - line.bounds.posX + line.bounds.width)
@@ -161,8 +160,6 @@ function isLineClicked(clickedPos) {
 }
 
 function isRecHandleClicked(clickedPos) {
-    // console.log('checking..')
-
     const handleWidth = gResizeHandles.handleWidth
     const handleHeight = gResizeHandles.handleHeight
     const handles = gResizeHandles.recHandles

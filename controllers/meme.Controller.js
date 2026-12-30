@@ -76,7 +76,7 @@ function renderMeme() {
 }
 
 function drawText(txt, color, size, x, y, txtLine) {
-    gCtx.lineWidth = 1.5
+    gCtx.lineWidth = 1
     gCtx.strokeStyle = 'black'
     gCtx.fillStyle = color
     gCtx.font = `${size}px ${txtLine.font}`
@@ -212,7 +212,6 @@ function onDown(ev) {
         )
 
         gInitialDistance = distance
-        // console.log('gInitialDistance:', gInitialDistance)
 
         return
     }
@@ -226,7 +225,6 @@ function onDown(ev) {
         renderMeme()
         return
     }
-    // console.log('gIsLineResize:', gIsLineResize)
 
     gIsLineSelected = true
     const clickedLine = lines[clickedLineIdx]
@@ -270,7 +268,6 @@ function onMove(ev) {
     const { isDrag } = meme.lines[gClickedLineIdx]
     if (!isDrag) return
 
-    // const pos = getEvPos(ev)
 
     const dX = pos.x - gStartPos.x
     const dY = pos.y - gStartPos.y
@@ -317,6 +314,7 @@ function onDoubleClick(ev) {
 
     elCanvasInput.style.fontSize = `${line.size}px`
     elCanvasInput.style.color = line.color
+    elCanvasInput.style.webkitTextStroke = '1px black'
     elCanvasInput.style.textAlign = line.align
     elCanvasInput.style.fontFamily = line.font
 
@@ -334,14 +332,10 @@ function updateInlineInputBounds() {
 
     const line = lines[gClickedLineIdx]
 
-    elCanvasInput.style.left = `${line.pos.x - line.bounds.posX + 2}px`
+    elCanvasInput.style.left = `${line.pos.x - line.bounds.posX + 1}px`
     elCanvasInput.style.top = `${line.pos.y - line.bounds.posY}px`
     elCanvasInput.style.width = `${line.bounds.width}px`
     elCanvasInput.style.height = `${line.bounds.height}px`
-
-
-
-
 }
 
 
