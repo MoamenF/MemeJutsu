@@ -1,5 +1,6 @@
 'use strict';
 
+let gMsgTimeOut
 let gfileSuffixCounter = 0
 let gIsLineSelected = false
 let gStartPos
@@ -352,6 +353,7 @@ function onSaveMeme() {
     const dataUrl = gElCanvas.toDataURL()
     saveMeme(dataUrl)
     renderSavedMemes()
+    flashMsg('saved')
 }
 
 async function onShareMeme() {
@@ -406,6 +408,17 @@ function onSetEmojiLine(elBtn) {
     document.querySelector('.meme-txt-input').value = emoji
     setEmojiLine(emoji)
     renderMeme()
+}
+
+function flashMsg(msg) {
+    const elMsg = document.querySelector('.flash-msg')
+    elMsg.innerText = `you successfully ${msg} your Meme`
+
+    elMsg.classList.add('show')
+
+    gMsgTimeOut = setTimeout(() => {
+         elMsg.classList.remove('show')   
+    }, 2000);
 }
 
 function getEvPos(ev) {

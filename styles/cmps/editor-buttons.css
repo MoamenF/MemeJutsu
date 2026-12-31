@@ -17,6 +17,10 @@
 
 }
 
+.button:hover {
+    outline: 2px solid var(--color-hover-2);
+}
+
 .button:active {
     filter: brightness(0.8);
 }
@@ -126,6 +130,10 @@
         0px 3px 0px var(--color-secondary--1);
 }
 
+.select-font:hover {
+    outline: 2px solid var(--color-hover-2);
+}
+
 .meme-actions {
     display: flex;
     flex-direction: column;
@@ -153,6 +161,10 @@
         inset 0px -3px 0px var(--color-hover),
         inset 0px 3px 0px var(--color-hover-1);
     touch-action: manipulation;
+}
+
+.meme-actions-btn:hover {
+    outline: 2px solid var(--color-hover-2);
 }
 
 .meme-actions-btn::before {
@@ -190,8 +202,4 @@
 
 .meme-actions-btn.btn-download::before {
     content: "\f019";
-}
-
-.emoji {
-    touch-action: manipulation;
 }
