@@ -50,7 +50,9 @@
     }
 
     .select-wrapper {
-        margin-block-start: 80vh;
+        position: absolute;
+        bottom: 20px;
+        width: 100%;
     }
 
     .meme-filter-keywords {
